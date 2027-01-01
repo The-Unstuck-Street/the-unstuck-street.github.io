@@ -1,0 +1,29 @@
+# Newsy configuration
+# Edit the feeds and limits here. No secrets belong in this file.
+
+timezone: Europe/London
+
+# --- Harvest (Milestone 1) ------------------------------------------------
+window_days: 7          # only keep items published in the last N days
+max_per_feed: 40        # cap items taken from any one feed
+max_pool: 80            # cap the whole daily pool (newest first)
+request_timeout_seconds: 20
+
+feeds:
+  - name: BBC Business
+    url: https://feeds.bbci.co.uk/news/business/rss.xml
+  - name: BBC Technology
+    url: https://feeds.bbci.co.uk/news/technology/rss.xml
+  - name: The Guardian Business
+    url: https://www.theguardian.com/uk/business/rss
+  - name: The Guardian Technology
+    url: https://www.theguardian.com/uk/technology/rss
+  - name: TechCrunch
+    url: https://techcrunch.com/feed/
+
+# --- LLM (Milestones 2-3) -------------------------------------------------
+# Key comes from the environment: GOOGLE_API_KEY (local .env or GitHub Secret).
+llm:
+  provider: gemini
+  triage_model: gemini-2.5-flash
+  write_model: gemini-2.5-pro

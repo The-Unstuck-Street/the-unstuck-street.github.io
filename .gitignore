@@ -1,0 +1,12 @@
+.DS_Store
+
+# Secrets and local environments
+.env
+newsy/.env
+.venv/
+newsy/.venv/
+__pycache__/
+*.pyc
+
+# Local scratch output
+newsy/out/
