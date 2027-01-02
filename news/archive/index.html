@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Newsy Archive — The Unstuck Street</title>
+  <meta name="description" content="Every weekly issue of Newsy from The Unstuck Street." />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" />
+  <style>
+    :root { --k:#0d0d0f; --w:#fff; --p:#f4f3ef; --g:#55555a; --l:#d5d3cc; --max:1200px; }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--p); color: var(--k); font: 500 16px/1.6 Montserrat, Arial, sans-serif; }
+    a { color: inherit; }
+    p, h1, h2, h3 { margin: 0; }
+    .wrap { max-width: var(--max); margin-inline: auto; padding-inline: max(5vw, 20px); }
+    .topbar { background: var(--k); color: var(--w); padding: 18px 0; }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; font-size: 16px; }
+    .brand svg { width: 46px; height: 31px; flex: 0 0 auto; }
+    .issue-meta { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #d8d6d0; text-align: right; }
+    .masthead { padding: 34px 0 22px; border-bottom: 2px solid var(--k); }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--g); margin-bottom: 12px; }
+    .masthead h1 { font-size: clamp(36px, 6vw, 72px); line-height: .98; letter-spacing: -.035em; text-transform: uppercase; }
+    .masthead p { max-width: 640px; margin-top: 16px; font-size: 17px; line-height: 1.65; color: #2a2a2d; }
+    main { padding: 26px 0 42px; }
+    .issue { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 28px; padding: 20px 0; border-bottom: 1px solid var(--l); text-decoration: none; flex-wrap: wrap; }
+    .issue:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+    .issue .lead { flex: 1 1 420px; }
+    .issue .no { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--g); margin-bottom: 6px; }
+    .issue h2 { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -.02em; }
+    .issue .date { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--g); white-space: nowrap; }
+    .empty { padding: 24px 0; color: var(--g); }
+    footer { border-top: 2px solid var(--k); padding: 24px 0 34px; font-size: 15px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 10px 32px; flex-wrap: wrap; align-items: baseline; }
+    footer span { color: var(--g); }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="us" viewBox="0 0 118 80.14">
+      <g transform="translate(0 0) scale(1.106941854493989) translate(0 71.19999694824219)">
+        <path d="M31.700000762939453 1.2000000476837158Q16.799999237060547 1.2000000476837158 8.399999618530273 -7.099999785423279Q0.0 -15.399999618530273 0.0 -30.799999237060547V-70.0H16.200000762939453V-31.399999618530273Q16.200000762939453 -21.399999618530273 20.300000190734863 -17.0Q24.399999618530273 -12.600000381469727 31.800000190734863 -12.600000381469727Q39.20000076293945 -12.600000381469727 43.30000114440918 -17.0Q47.400001525878906 -21.399999618530273 47.400001525878906 -31.399999618530273V-47.0166130065918Q47.81283950805664 -42.2624626159668 49.93000411987305 -38.875Q52.492794036865234 -34.7745361328125 56.59637451171875 -32.26679611206055Q59.7265739440918 -30.35389518737793 63.370872497558594 -29.01093101501465Q63.163604736328125 -22.73316192626953 61.481468200683594 -17.7020320892334Q58.07691955566406 -19.197397232055664 55.34880828857422 -21.137388229370117Q55.149932861328125 -21.278810501098633 54.92746353149414 -21.379104614257812Q53.78791046142578 -21.892837524414062 52.96126747131348 -21.579927444458008Q52.13462448120117 -21.267017364501953 51.62089538574219 -20.127466201782227L46.12089538574219 -7.927464962005615Q45.306297302246094 -6.12054443359375 46.87980651855469 -4.915305137634277Q48.17265319824219 -3.9250378608703613 49.66555404663086 -3.0324783325195312Q42.34007263183594 1.2000000476837158 31.700000762939453 1.2000000476837158ZM60.702335357666016 -70.0Q54.3204460144043 -66.84004211425781 50.960182189941406 -61.722103118896484Q47.90500259399414 -57.068824768066406 47.400001525878906 -51.598541259765625V-70.0H60.702335357666016Z" fill="currentColor"/>
+        <path d="M76.9000015258789 1.2000000476837158Q68.5 1.2000000476837158 60.79999923706055 -1.0499999523162842Q53.099998474121094 -3.299999952316284 48.39999771118164 -6.900000095367432L53.89999771118164 -19.100000381469727Q58.39999771118164 -15.899999618530273 64.54999732971191 -13.849999904632568Q70.69999694824219 -11.800000190734863 77.0 -11.800000190734863Q81.79999542236328 -11.800000190734863 84.74999618530273 -12.75Q87.69999694824219 -13.699999809265137 89.0999984741211 -15.400000095367432Q90.5 -17.100000381469727 90.5 -19.299999237060547Q90.5 -22.100000381469727 88.29999923706055 -23.75Q86.0999984741211 -25.399999618530273 82.5 -26.449999809265137Q78.9000015258789 -27.5 74.54999923706055 -28.449999809265137Q70.19999694824219 -29.399999809265137 65.8499984741211 -30.800000190734863Q61.5 -32.20000076293945 57.89999961853027 -34.39999961853027Q54.29999923706055 -36.599998474121094 52.04999923706055 -40.19999885559082Q49.79999923706055 -43.79999923706055 49.79999923706055 -49.400001525878906Q49.79999923706055 -55.400001525878906 53.04999923706055 -60.35000228881836Q56.29999923706055 -65.30000305175781 62.85000038146973 -68.25Q69.4000015258789 -71.19999694824219 79.29999542236328 -71.19999694824219Q85.9000015258789 -71.19999694824219 92.29999923706055 -69.64999771118164Q98.69999694824219 -68.0999984741211 103.5999984741211 -65.0L98.5999984741211 -52.70000076293945Q93.69999694824219 -55.5 88.79999542236328 -56.85000038146973Q83.9000015258789 -58.20000076293945 79.20000076293945 -58.20000076293945Q74.5 -58.20000076293945 71.5 -57.10000038146973Q68.5 -56.0 67.20000076293945 -54.25Q65.9000015258789 -52.5 65.9000015258789 -50.20000076293945Q65.9000015258789 -47.5 68.0999984741211 -45.85000038146973Q70.29999542236328 -44.20000076293945 73.89999771118164 -43.20000076293945Q77.5 -42.20000076293945 81.8499984741211 -41.20000076293945Q86.19999694824219 -40.20000076293945 90.54999923706055 -38.89999961853027Q94.9000015258789 -37.599998474121094 98.5 -35.39999961853027Q102.0999984741211 -33.20000076293945 104.3499984741211 -29.600000762939453Q106.5999984741211 -26.0 106.5999984741211 -20.5Q106.5999984741211 -14.600000381469727 103.29999923706055 -9.700000286102295Q100.0 -4.800000190734863 93.45000076293945 -1.8000000715255737Q86.9000015258789 1.2000000476837158 76.9000015258789 1.2000000476837158Z" fill="currentColor"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../" aria-label="The Unstuck Street">
+        <svg aria-hidden="true" focusable="false"><use href="#us"/></svg>
+        <span>The Unstuck Street</span>
+      </a>
+      <div class="issue-meta">Newsy · Archive · 1 issue</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="masthead">
+        <p class="eyebrow">Newsy / Back issues</p>
+        <h1>The archive.</h1>
+        <p>Every weekly issue, newest first. The latest issue is always on the <a href="../index.html">News page</a>.</p>
+      </section>
+      <a class="issue" href="../index.html">
+        <div class="lead">
+          <span class="no">Issue 001</span>
+          <h2>Energy bills jump by 26% as Ofgem price cap takes effect</h2>
+        </div>
+        <span class="date">Sunday, 3 January 2027 · Latest</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>The Unstuck Street</strong>
+      <span>An independent project. Find the bottleneck. Fix it.</span>
+      <span><a href="../index.html">Latest issue</a></span>
+    </div>
+  </footer>
+</body>
+</html>
