@@ -143,7 +143,7 @@ Add repository secrets:
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | SMTP sending (Gmail app password works: `smtp.gmail.com`, `587`) |
 
 1. **Newsy weekly** (`.github/workflows/newsy-weekly.yml`) runs every Sunday
-   08:00 UTC (or manually): collect → enrich → triage → write → images → build → saves
+   11:00 UTC (or manually): collect → enrich → triage → write → images → build → saves
    issue data to the repo → emails the newspaper issue + card attachments.
    It does **not** touch `/news/`.
 2. **Publish Newsy issue** (`.github/workflows/newsy-publish.yml`) is dispatched with the

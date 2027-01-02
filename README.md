@@ -107,7 +107,7 @@ newsy/
   assets/fonts/               Montserrat + OFL licence (for cards)
   data/                       Issues, images, seen/published manifests, pool
 .github/workflows/
-  newsy-weekly.yml            Sunday 08:00 UTC: collect → build → email the issue
+  newsy-weekly.yml            Sunday 11:00 UTC: collect → build → email the issue
   newsy-publish.yml           Publish a chosen issue date to /news/
 ```
 
@@ -119,7 +119,7 @@ Detailed pipeline notes and commands live in [`newsy/README.md`](newsy/README.md
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| **Newsy weekly** | Sunday 08:00 UTC (or manual) | collect → enrich → triage → write → images → build → commit issue data → email the issue + cards. Never touches `/news/`. |
+| **Newsy weekly** | Sunday 11:00 UTC (or manual) | collect → enrich → triage → write → images → build → commit issue data → email the issue + cards. Never touches `/news/`. |
 | **Publish Newsy issue** | Manual (`workflow_dispatch`, takes the issue date) | publishes the issue to `/news/`, archives the previous one, updates `seen.json`, commits and pushes. |
 
 Required repository secrets: `GOOGLE_API_KEY`, `SMTP_HOST`, `SMTP_PORT`,
