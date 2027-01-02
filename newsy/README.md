@@ -125,6 +125,9 @@ schema (`local_image`, `image_credit`) and everything downstream stay the same.
   `/news/index.html`, every older date is rendered to `/news/archive/<date>.html`, plus
   `/news/archive/index.html`, `/news/assets/<date>/`, `/news/cards/<date>/`. It also appends
   published story URLs to `newsy/data/seen.json`.
+- After publishing, `publish.py` **deletes the duplicate local card files** in
+  `newsy/out/` (cards, PDF, contact sheet) so they don't linger on the device; the
+  published copies stay in `/news/cards/<date>/`. Pass `--keep-cards` to skip cleanup.
 
 ### M6 — GitHub Actions and approval gate
 

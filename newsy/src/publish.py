@@ -92,7 +92,38 @@ def add_seen_urls(issue: dict) -> int:
     return added
 
 
-def publish(date: str, site_dir: Path = SITE_DIR) -> int:
+def cleanup_local_cards(issue_date: str) -> list[str]:
+    """Remove local card copies once they are safely published under /news/cards/.
+
+    Keeps the published copies in the site folder (news/cards/<date>/), deletes the
+    duplicate local build/output card files so they do not linger on this device.
+    """
+    removed = []
+    targets = [
+        NEWSY_DIR / "out" / "cards" / issue_date,                # standalone cards.py output
+        NEWSY_DIR / "out" / "build" / issue_date / "cards",      # draft bundle cards + pdf
+    ]
+    for target in targets:
+        if not target.exists():
+            continue
+        for path in sorted(target.rglob("*")):
+            if path.is_file():
+                removed.append(show_path(path))
+                path.unlink()
+        # Remove now-empty directories bottom-up, including the target itself.
+        for directory in sorted([p for p in target.rglob("*") if p.is_dir()], reverse=True):
+            try:
+                directory.rmdir()
+            except OSError:
+                pass
+        try:
+            target.rmdir()
+        except OSError:
+            pass
+    return removed
+
+
+def publish(date: str, site_dir: Path = SITE_DIR, keep_local_cards: bool = False) -> int:
     issue_path = ISSUES_DIR / f"{date}.json"
     if not issue_path.exists():
         raise SystemExit(f"error: issue not found: {issue_path}")
@@ -170,6 +201,11 @@ def publish(date: str, site_dir: Path = SITE_DIR) -> int:
     print(f"  archive     : {show_path(archive_dir / 'index.html')} ({len(archive_entries)} issue(s))")
     print(f"  cards       : {show_path(cards_out)} ({len(stories)} card(s))")
     print(f"  seen.json   : +{added} URL(s)")
+
+    if not keep_local_cards:
+        removed = cleanup_local_cards(date)
+        if removed:
+            print(f"  local card copies deleted: {len(removed)} file(s) (site copies kept in {show_path(cards_out)})")
     return 0
 
 
@@ -178,9 +214,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--date", required=True, help="issue date YYYY-MM-DD to publish")
     parser.add_argument("--site-dir", type=Path, default=SITE_DIR, help="public news directory (default: repo/news)")
+    parser.add_argument("--keep-cards", action="store_true",
+                        help="keep local card copies in newsy/out after publishing (default: delete them)")
     args = parser.parse_args(argv)
     load_config(args.config)
-    return publish(args.date, args.site_dir)
+    return publish(args.date, args.site_dir, keep_local_cards=args.keep_cards)
 
 
 if __name__ == "__main__":
