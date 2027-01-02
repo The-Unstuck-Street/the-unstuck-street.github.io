@@ -10,3 +10,7 @@ __pycache__/
 
 # Local scratch output
 newsy/out/
+
+# Regenerated pipeline artifacts (scripts write these each run)
+newsy/data/enriched/
+newsy/data/triaged/

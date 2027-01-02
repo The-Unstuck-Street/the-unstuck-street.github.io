@@ -21,6 +21,22 @@ feeds:
   - name: TechCrunch
     url: https://techcrunch.com/feed/
 
+# --- Enrich (Milestone 2, no tokens) --------------------------------------
+enrich:
+  max_workers: 8             # parallel article fetches
+  extract_chars: 2400        # body text kept per article
+  min_paragraph_chars: 60    # paragraphs shorter than this are boilerplate
+
+# --- Triage (Milestone 2, one small Gemini call) --------------------------
+triage:
+  max_stories: 6             # lead + up to 5 further stories
+  min_stories: 3             # warn if fewer strong stories are found
+  prompt_chars: 650          # excerpt sent per candidate (keeps tokens low)
+  temperature: 0.2
+  max_output_tokens: 4096
+  thinking_budget: 0         # 0 = no thinking tokens on Flash (cheapest)
+  max_attempts: 3
+
 # --- LLM (Milestones 2-3) -------------------------------------------------
 # Key comes from the environment: GOOGLE_API_KEY (local .env or GitHub Secret).
 llm:
