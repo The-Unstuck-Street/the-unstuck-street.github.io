@@ -151,8 +151,16 @@ def publish(date: str, site_dir: Path = SITE_DIR) -> int:
     if cards_out.exists():
         shutil.rmtree(cards_out)
     cards_out.mkdir(parents=True, exist_ok=True)
+    card_paths = []
     for n, story in enumerate(stories, 1):
-        make_card(story, n, issue, cards_out / f"{n:02d}-{story['id']}.png")
+        card_path = cards_out / f"{n:02d}-{story['id']}.png"
+        make_card(story, n, issue, card_path)
+        card_paths.append(card_path)
+    if card_paths:
+        from PIL import Image as PILImage
+        opened = [PILImage.open(p).convert("RGB") for p in card_paths]
+        opened[0].save(cards_out / "newsy-cards.pdf", save_all=True,
+                       append_images=opened[1:], resolution=72)
 
     added = add_seen_urls(issue)
     save_manifest(manifest)

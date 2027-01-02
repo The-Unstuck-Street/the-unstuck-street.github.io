@@ -206,6 +206,14 @@ def build_draft(issue_path: Path, out_dir: Path, config: dict | None = None) -> 
         make_card(story, n, issue, card_path)
         cards.append(card_path)
 
+    # LinkedIn carousel PDF (upload as a document post) + post caption.
+    if cards:
+        from PIL import Image as PILImage
+        opened = [PILImage.open(p).convert("RGB") for p in cards]
+        opened[0].save(cards_dir / "newsy-cards.pdf", save_all=True,
+                       append_images=opened[1:], resolution=72)
+    (out_dir / "linkedin-post.txt").write_text(issue.get("linkedin_post", "") + "\n", encoding="utf-8")
+
     shutil.copy2(issue_path, out_dir / "issue.json")
     write_preview(issue, cards, out_dir / "preview.txt")
     log(f"built draft: {copied} image(s), {len(cards)} card(s) -> {show_path(out_dir)}")
