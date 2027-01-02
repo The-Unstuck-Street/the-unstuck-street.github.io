@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 790" role="img" aria-labelledby="t d">
+  <title id="t">Newsy architecture</title>
+  <desc id="d">Weekly pipeline: RSS feeds to collect, enrich, triage, write, images, cards and site build, approval email, then publish to the static site.</desc>
+  <defs>
+    <style>
+      text{font-family:Montserrat,Arial,sans-serif}
+      .tag{font-size:11px;font-weight:700;letter-spacing:1.6px;fill:#7f7f86}
+      .name{font-size:17px;font-weight:700;fill:#f4f3ef}
+      .sub{font-size:12px;font-weight:500;fill:#a9a7a2}
+      .box{fill:#17171b;stroke:#2f2f36;stroke-width:2}
+      .lime{fill:#b6f05a}
+      .arrow{stroke:#55555a;stroke-width:2.5;fill:none;marker-end:url(#ah)}
+      .arrow-lime{stroke:#b6f05a;stroke-width:2.5;fill:none;marker-end:url(#ahl)}
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#55555a"/>
+    </marker>
+    <marker id="ahl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#b6f05a"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="790" rx="28" fill="#0d0d0f"/>
+  <!-- header -->
+  <text x="56" y="72" font-size="30" font-weight="800" fill="#f4f3ef" letter-spacing="-.5">Newsy</text>
+  <text x="172" y="72" font-size="14" font-weight="600" fill="#9a9893" letter-spacing="1.4">WEEKLY PIPELINE · PYTHON + GEMINI + GITHUB ACTIONS</text>
+  <line x1="56" y1="98" x2="1184" y2="98" stroke="#26262b" stroke-width="2"/>
+
+  <!-- inputs -->
+  <text x="56" y="146" class="tag">SOURCES</text>
+  <g>
+    <rect x="56" y="162" width="190" height="64" rx="12" class="box"/>
+    <text x="76" y="190" class="name" font-size="14">BBC News RSS</text>
+    <text x="76" y="210" class="sub">World · Business · Tech</text>
+  </g>
+  <g>
+    <rect x="56" y="238" width="190" height="64" rx="12" class="box"/>
+    <text x="76" y="266" class="name" font-size="14">The Guardian RSS</text>
+    <text x="76" y="286" class="sub">Business · Tech · Money</text>
+  </g>
+  <g>
+    <rect x="56" y="314" width="190" height="64" rx="12" class="box"/>
+    <text x="76" y="342" class="name" font-size="14">TechCrunch RSS</text>
+    <text x="76" y="362" class="sub">Tech · Startups</text>
+  </g>
+
+  <!-- weekly job -->
+  <text x="56" y="426" class="tag" fill="#b6f05a">SUNDAY 08:00 UTC · GITHUB ACTIONS (NO MODEL CALLS BELOW)</text>
+
+  <!-- row of stages -->
+  <g>
+    <rect x="56" y="446" width="168" height="92" rx="14" class="box"/>
+    <text x="74" y="472" class="tag" fill="#b6f05a">01 · COLLECT</text>
+    <text x="74" y="496" class="name">collect.py</text>
+    <text x="74" y="516" class="sub">RSS → pool, dedupe</text>
+  </g>
+  <g>
+    <rect x="244" y="446" width="168" height="92" rx="14" class="box"/>
+    <text x="262" y="472" class="tag" fill="#b6f05a">02 · ENRICH</text>
+    <text x="262" y="496" class="name">enrich.py</text>
+    <text x="262" y="516" class="sub">article text + image meta</text>
+  </g>
+  <g>
+    <rect x="432" y="446" width="168" height="92" rx="14" class="box"/>
+    <text x="450" y="472" class="tag" fill="#b6f05a">03 · TRIAGE</text>
+    <text x="450" y="496" class="name">triage.py</text>
+    <text x="450" y="516" class="sub">1 Gemini call → 6 picks</text>
+  </g>
+  <g>
+    <rect x="620" y="446" width="168" height="92" rx="14" class="box"/>
+    <text x="638" y="472" class="tag" fill="#b6f05a">04 · WRITE</text>
+    <text x="638" y="496" class="name">write_issue.py</text>
+    <text x="638" y="516" class="sub">1 Gemini call → issue JSON</text>
+  </g>
+  <g>
+    <rect x="808" y="446" width="168" height="92" rx="14" class="box"/>
+    <text x="826" y="472" class="tag" fill="#b6f05a">05 · MEDIA</text>
+    <text x="826" y="496" class="name" font-size="15">images · cards</text>
+    <text x="826" y="516" class="sub">photos, credits, cards</text>
+  </g>
+  <g>
+    <rect x="996" y="446" width="188" height="92" rx="14" class="box"/>
+    <text x="1014" y="472" class="tag" fill="#b6f05a">06 · BUILD</text>
+    <text x="1014" y="496" class="name">build_site.py</text>
+    <text x="1014" y="516" class="sub">newspaper HTML + preview</text>
+  </g>
+  <line x1="224" y1="492" x2="240" y2="492" class="arrow"/>
+  <line x1="412" y1="492" x2="428" y2="492" class="arrow"/>
+  <line x1="600" y1="492" x2="616" y2="492" class="arrow"/>
+  <line x1="788" y1="492" x2="804" y2="492" class="arrow"/>
+  <line x1="976" y1="492" x2="992" y2="492" class="arrow"/>
+
+  <!-- approval gate -->
+  <path d="M1090 538V558H1120V578" class="arrow"/>
+  <g>
+    <rect x="620" y="582" width="410" height="86" rx="14" fill="#13160e" stroke="#b6f05a" stroke-width="2"/>
+    <text x="642" y="609" class="tag" fill="#b6f05a">07 · DRAFT EMAIL · APPROVAL GATE</text>
+    <text x="642" y="633" class="name">send_draft.py</text>
+    <text x="642" y="653" class="sub">newspaper inline + 6 cards attached → your inbox</text>
+  </g>
+  <g>
+    <rect x="1056" y="582" width="128" height="86" rx="14" fill="#17171b" stroke="#2f2f36" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="1120" y="616" text-anchor="middle" class="tag" fill="#9a9893">YOU REVIEW</text>
+    <text x="1120" y="640" text-anchor="middle" class="name" font-size="14">Approve?</text>
+  </g>
+  <line x1="1030" y1="625" x2="1052" y2="625" class="arrow"/>
+
+  <!-- publish -->
+  <g>
+    <rect x="56" y="582" width="500" height="126" rx="14" class="box"/>
+    <text x="78" y="609" class="tag" fill="#b6f05a">08 · PUBLISH (MANUAL WORKFLOW, AFTER APPROVAL)</text>
+    <text x="78" y="635" class="name">publish.py</text>
+    <text x="78" y="657" class="sub">/news/index.html = latest issue · /news/archive/&lt;date&gt;.html = older</text>
+    <text x="78" y="677" class="sub">/news/cards/&lt;date&gt;/*.png + PDF · updates seen.json + published.json</text>
+    <text x="78" y="697" class="sub">local card copies deleted · committed → GitHub Pages</text>
+  </g>
+  <path d="M1120 668V730H590V645H564" class="arrow-lime" marker-end="url(#ahl)"/>
+  <text x="760" y="720" text-anchor="middle" class="tag" fill="#b6f05a">APPROVED → RUN PUBLISH WORKFLOW</text>
+
+  <!-- footer -->
+  <text x="56" y="766" class="tag">SECRETS: GOOGLE_API_KEY · SMTP_USER · SMTP_PASS · EMAIL_TO/EMAIL_FROM · NEVER COMMITTED</text>
+  <text x="1184" y="766" text-anchor="end" class="tag">THE UNSTUCK STREET · AGENT 01</text>
+</svg>

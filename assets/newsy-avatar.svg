@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="t d">
+  <title id="t">Newsy — the Newsy reporter robot</title>
+  <desc id="d">A friendly monochrome robot reporter in a press cap, holding a folded newspaper.</desc>
+  <defs>
+    <clipPath id="round"><rect x="0" y="0" width="640" height="640" rx="140"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="640" height="640" fill="#f4f3ef"/>
+    <!-- backdrop halftone dots -->
+    <g fill="#d5d3cc">
+      <circle cx="84" cy="96" r="7"/><circle cx="124" cy="96" r="7"/><circle cx="164" cy="96" r="7"/>
+      <circle cx="84" cy="136" r="7"/><circle cx="124" cy="136" r="7"/><circle cx="164" cy="136" r="7"/>
+      <circle cx="84" cy="176" r="7"/><circle cx="124" cy="176" r="7"/>
+      <circle cx="476" cy="96" r="7"/><circle cx="516" cy="96" r="7"/><circle cx="556" cy="96" r="7"/>
+      <circle cx="476" cy="136" r="7"/><circle cx="516" cy="136" r="7"/><circle cx="556" cy="136" r="7"/>
+      <circle cx="516" cy="176" r="7"/><circle cx="556" cy="176" r="7"/>
+    </g>
+    <!-- halo ring -->
+    <circle cx="320" cy="330" r="248" fill="none" stroke="#0d0d0f" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round" opacity=".25"/>
+
+    <!-- body / coat -->
+    <path d="M128 640c8-118 82-176 192-176s184 58 192 176Z" fill="#0d0d0f"/>
+    <!-- collar + press card -->
+    <path d="M256 470l64 82 64-82-30-16-34 40-34-40Z" fill="#f4f3ef"/>
+    <rect x="292" y="548" width="56" height="70" rx="8" fill="#f4f3ef"/>
+    <rect x="302" y="560" width="36" height="10" rx="3" fill="#0d0d0f"/>
+    <rect x="302" y="578" width="36" height="6" rx="3" fill="#55555a"/>
+    <rect x="302" y="590" width="24" height="6" rx="3" fill="#55555a"/>
+
+    <!-- neck -->
+    <rect x="286" y="420" width="68" height="66" rx="16" fill="#55555a"/>
+    <rect x="286" y="438" width="68" height="14" fill="#0d0d0f" opacity=".25"/>
+
+    <!-- newspaper tucked at side -->
+    <g transform="rotate(-10 108 520)">
+      <rect x="56" y="424" width="112" height="150" rx="10" fill="#fff" stroke="#0d0d0f" stroke-width="5"/>
+      <rect x="72" y="444" width="80" height="18" rx="4" fill="#0d0d0f"/>
+      <rect x="72" y="474" width="38" height="38" rx="4" fill="#d5d3cc"/>
+      <rect x="118" y="474" width="34" height="6" rx="3" fill="#55555a"/>
+      <rect x="118" y="488" width="34" height="6" rx="3" fill="#55555a"/>
+      <rect x="118" y="502" width="24" height="6" rx="3" fill="#55555a"/>
+      <rect x="72" y="524" width="80" height="6" rx="3" fill="#55555a"/>
+      <rect x="72" y="538" width="60" height="6" rx="3" fill="#55555a"/>
+    </g>
+    <!-- robot hand holding paper -->
+    <rect x="136" y="512" width="52" height="42" rx="16" fill="#0d0d0f"/>
+    <rect x="148" y="524" width="28" height="18" rx="8" fill="#55555a"/>
+
+    <!-- antenna -->
+    <line x1="320" y1="120" x2="320" y2="70" stroke="#0d0d0f" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="320" cy="56" r="20" fill="#0d0d0f"/>
+    <circle cx="314" cy="50" r="6" fill="#f4f3ef"/>
+
+    <!-- head -->
+    <rect x="168" y="118" width="304" height="316" rx="64" fill="#0d0d0f"/>
+    <!-- ear bolts -->
+    <rect x="142" y="252" width="34" height="56" rx="14" fill="#0d0d0f"/>
+    <rect x="464" y="252" width="34" height="56" rx="14" fill="#0d0d0f"/>
+    <rect x="150" y="266" width="12" height="28" rx="6" fill="#55555a"/>
+    <rect x="478" y="266" width="12" height="28" rx="6" fill="#55555a"/>
+
+    <!-- face screen -->
+    <rect x="204" y="164" width="232" height="196" rx="42" fill="#f4f3ef"/>
+    <!-- eyes (friendly, one slightly raised) -->
+    <rect x="246" y="222" width="46" height="58" rx="23" fill="#0d0d0f"/>
+    <rect x="348" y="222" width="46" height="58" rx="23" fill="#0d0d0f"/>
+    <circle cx="260" cy="242" r="9" fill="#fff"/>
+    <circle cx="362" cy="242" r="9" fill="#fff"/>
+    <!-- eyebrows -->
+    <path d="M238 200q28-16 58-4" fill="none" stroke="#0d0d0f" stroke-width="9" stroke-linecap="round"/>
+    <path d="M344 196q30-12 60 6" fill="none" stroke="#0d0d0f" stroke-width="9" stroke-linecap="round"/>
+    <!-- smile -->
+    <path d="M276 300q44 34 90 0" fill="none" stroke="#0d0d0f" stroke-width="11" stroke-linecap="round"/>
+    <!-- cheek ticks -->
+    <path d="M228 292l16 8M244 284l-16 8M412 292l-16 8M396 284l16 8" stroke="#0d0d0f" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+
+    <!-- press cap -->
+    <path d="M186 146c10-64 64-98 134-98s124 34 134 98l-16 20H202Z" fill="#0d0d0f"/>
+    <path d="M210 152c8-42 48-68 110-68s102 26 110 68Z" fill="#55555a"/>
+    <rect x="200" y="132" width="240" height="30" rx="15" fill="#0d0d0f"/>
+    <path d="M420 148q74 4 92 34-44 14-96 10Z" fill="#0d0d0f"/>
+    <!-- press card on cap -->
+    <rect x="286" y="98" width="68" height="40" rx="8" fill="#f4f3ef"/>
+    <rect x="298" y="108" width="44" height="8" rx="4" fill="#0d0d0f"/>
+    <rect x="298" y="122" width="28" height="6" rx="3" fill="#55555a"/>
+  </g>
+</svg>
