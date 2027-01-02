@@ -24,37 +24,59 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
+      - name: Skip scheduled run if today's issue already exists
+        id: guard
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          TODAY="$(date -u +%F)"
+          if [ "$EVENT_NAME" = "schedule" ] && [ -f "newsy/data/issues/$TODAY.json" ]; then
+            echo "Issue $TODAY already exists; skipping this scheduled run."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Python
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
 
       - name: Install dependencies
+        if: steps.guard.outputs.skip != 'true'
         run: pip install -r newsy/requirements.txt
 
       - name: Collect RSS pool
+        if: steps.guard.outputs.skip != 'true'
         run: python newsy/src/collect.py
 
       - name: Enrich articles (no model calls)
+        if: steps.guard.outputs.skip != 'true'
         run: python newsy/src/enrich.py
 
       - name: Triage with Gemini
+        if: steps.guard.outputs.skip != 'true'
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
         run: python newsy/src/triage.py
 
       - name: Write issue JSON
+        if: steps.guard.outputs.skip != 'true'
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
         run: python newsy/src/write_issue.py
 
       - name: Fetch story images and credits
+        if: steps.guard.outputs.skip != 'true'
         run: python newsy/src/images.py
 
       - name: Build newspaper and LinkedIn cards
+        if: steps.guard.outputs.skip != 'true'
         run: python newsy/src/build_site.py
 
       - name: Upload issue preview artifact
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: newsy-issue
@@ -62,6 +84,7 @@ jobs:
           if-no-files-found: error
 
       - name: Save issue data for publishing
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "newsy-bot"
           git config user.email "newsy-bot@users.noreply.github.com"
@@ -72,6 +95,7 @@ jobs:
           fi
 
       - name: Email the issue
+        if: steps.guard.outputs.skip != 'true'
         env:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
