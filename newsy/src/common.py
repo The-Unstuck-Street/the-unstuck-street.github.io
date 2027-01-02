@@ -3,11 +3,17 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import ssl
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+import certifi
 import yaml
 
 SRC_DIR = Path(__file__).resolve().parent
@@ -108,3 +114,96 @@ def show_path(path: Path) -> str:
         return str(path.resolve().relative_to(Path.cwd().resolve()))
     except ValueError:
         return str(path)
+
+
+def clip(text: str, limit: int) -> str:
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",.;:—-") + "…"
+
+
+GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
+
+
+def call_gemini_json(
+    model: str,
+    api_key: str,
+    system_prompt: str,
+    user_prompt: str,
+    response_schema: dict,
+    *,
+    temperature: float = 0.3,
+    max_output_tokens: int = 8192,
+    thinking_budget: int | None = None,
+    max_attempts: int = 3,
+    timeout: int = 180,
+) -> tuple[dict, dict]:
+    """One generateContent call forced to JSON matching response_schema.
+
+    Returns (parsed_json, usage_metadata). Exits with a clear message on failure.
+    """
+    url = GEMINI_ENDPOINT.format(model=model)
+    generation_config = {
+        "responseMimeType": "application/json",
+        "responseSchema": response_schema,
+        "temperature": float(temperature),
+        "maxOutputTokens": int(max_output_tokens),
+    }
+    if thinking_budget is not None:
+        generation_config["thinkingConfig"] = {"thinkingBudget": int(thinking_budget)}
+    payload = {
+        "systemInstruction": {"parts": [{"text": system_prompt}]},
+        "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+        "generationConfig": generation_config,
+    }
+    data = json.dumps(payload).encode("utf-8")
+    attempts = max(1, int(max_attempts))
+    last_error = "unknown error"
+    body: dict = {}
+    for attempt in range(attempts):
+        req = Request(url, data=data, method="POST", headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
+        })
+        try:
+            with urlopen(req, timeout=timeout, context=SSL_CONTEXT) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            break
+        except HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:500]
+            last_error = f"HTTP {exc.code}: {detail}"
+            if exc.code in (429, 500, 502, 503, 504) and attempt < attempts - 1:
+                wait = 2 ** (attempt + 1)
+                log(f"Gemini transient error (HTTP {exc.code}); retrying in {wait}s")
+                time.sleep(wait)
+                continue
+            raise SystemExit(f"error: Gemini request failed: {last_error}")
+        except (URLError, TimeoutError, OSError) as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+            if attempt < attempts - 1:
+                wait = 2 ** (attempt + 1)
+                log(f"Gemini network error ({last_error}); retrying in {wait}s")
+                time.sleep(wait)
+                continue
+            raise SystemExit(f"error: Gemini request failed: {last_error}")
+    else:
+        raise SystemExit(f"error: Gemini request failed: {last_error}")
+
+    candidates = body.get("candidates") or []
+    if not candidates:
+        raise SystemExit(f"error: Gemini returned no candidates: {json.dumps(body)[:400]}")
+    candidate = candidates[0]
+    parts = (candidate.get("content") or {}).get("parts") or []
+    text = "".join(p.get("text", "") for p in parts).strip()
+    finish = candidate.get("finishReason", "unknown")
+    if not text:
+        raise SystemExit(f"error: Gemini returned empty text (finishReason={finish})")
+    if finish == "MAX_TOKENS":
+        raise SystemExit("error: Gemini output hit max_output_tokens; raise it in config.yaml")
+    try:
+        parsed = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"error: Gemini returned invalid JSON ({exc}): {text[:300]}")
+    return parsed, (body.get("usageMetadata") or {})

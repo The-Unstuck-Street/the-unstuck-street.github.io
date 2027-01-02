@@ -37,9 +37,16 @@ triage:
   thinking_budget: null      # omit thinkingConfig (Gemini 3 rejects 0 on some models)
   max_attempts: 3
 
+# --- Write (Milestone 3, one stronger Gemini call) ------------------------
+write:
+  temperature: 0.4
+  max_output_tokens: 8192     # whole issue JSON (stories + cards + post)
+  max_attempts: 3
+  body_chars: 2800           # source material sent per selected story
+
 # --- LLM (Milestones 2-3) -------------------------------------------------
 # Key comes from the environment: GOOGLE_API_KEY (local .env or GitHub Secret).
 llm:
   provider: gemini
   triage_model: gemini-3.5-flash-lite
-  write_model: gemini-3.5-flash
+  write_model: gemini-3.5-flash-lite   # flash/pro hit 503/429 on this key; override with --model

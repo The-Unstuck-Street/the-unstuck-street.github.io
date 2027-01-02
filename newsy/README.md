@@ -9,10 +9,10 @@ theme. Python + GitHub Actions; no agent framework.
 - **M0 — Scaffold:** done (this folder, config, requirements, template).
 - **M1 — Collect:** done (`src/collect.py`, no tokens).
 - **M2 — Triage + enrich:** done (`src/enrich.py` no tokens; `src/triage.py` one Gemini Flash call).
-- M3 — Write issue JSON (stronger Gemini model) — next.
-- M4 — Open-licensed images + credits.
-- M5 — Render responsive HTML, review-first publish.
-- M6 — GitHub Actions workflows + run report.
+- **M3 — Write issue JSON:** done (`src/write_issue.py`, one Gemini call; newspaper + card + LinkedIn copy).
+- M4 — Open-licensed images + credits — next.
+- M5 — Render: one-page newspaper `/news/` + archive, TLDR-style LinkedIn cards, draft email for approval.
+- M6 — GitHub Actions workflows + publish-after-approval + run report.
 
 ## Quickstart
 
@@ -73,6 +73,25 @@ published, so the same story is not reused in a later issue:
 Defaults live in `config.yaml` under `enrich:` and `triage:`. Both scripts accept
 `--date YYYY-MM-DD` (default: today; falls back to the newest file) and `--no-write`.
 
+### M3 — Write the issue
+
+```bash
+# Reads triaged/YYYY-MM-DD.json, writes issues/YYYY-MM-DD.json
+.venv/bin/python newsy/src/write_issue.py
+# Use Friday's triaged picks for Sunday's issue:
+.venv/bin/python newsy/src/write_issue.py --date 2027-01-01 --issue-date 2027-01-03
+```
+
+Each story in the issue JSON has newspaper copy (`headline`, `summary[]`, `how_to_use`),
+social card copy (`card_headline`, `card_highlight` — an exact phrase from the card
+headline to colour), source/image metadata, and the issue carries `try_this_week` (3
+actions) and `linkedin_post`. `issue_number` auto-increments from existing files and
+`next_issue_date` is +7 days. Writer output is checked: every selected story must be
+present, in order, and the highlight must appear in the card headline.
+
+Model choice lives in `llm.write_model` (currently `gemini-3.5-flash-lite`, because
+`gemini-3.5-flash`/pro return 503/429 on the current key; override with `--model`).
+
 ## Locked decisions
 
 - Newsy only for now; no Casey case section.
@@ -85,6 +104,12 @@ Defaults live in `config.yaml` under `enrich:` and `triage:`. Both scripts accep
   images, rendering, checks and scheduling use no model calls.
 - Draft-first: the Sunday job produces a draft for review before publishing to `/news/`.
 - Outputs: responsive `index.html` for phones/desktop, plus `newsy.pdf` for print/email.
+- News section on the site: one-page newspaper per issue. Latest issue at `/news/`;
+  previous issues move to `/news/archive/` automatically.
+- LinkedIn: TLDR-style story cards (image + bold headline with highlighted phrase + source)
+  generated from each issue, plus the `linkedin_post` caption. Different look from the site.
+- Approval gate: the Sunday run emails the draft newsletter/preview; nothing is uploaded
+  to `/news/` or sent out until approved.
 
 ## Layout
 
@@ -99,6 +124,7 @@ newsy/
     collect.py            # M1: RSS -> clean pool (no tokens)
     enrich.py             # M2: pool -> enriched pool (no tokens)
     triage.py             # M2: enriched -> triaged picks (Gemini Flash)
+    write_issue.py        # M3: triaged -> issue JSON (Gemini)
   templates/
     newspaper.html.j2     # site-themed newspaper template (Jinja wiring in M5)
   data/
