@@ -166,13 +166,14 @@ def main(argv: list[str] | None = None) -> int:
         if not (build_dir / "news" / "index.html").exists():
             build_draft(issue_path, build_dir, config)
 
-    to_addr = args.to or os.environ.get("EMAIL_TO", "").strip()
+    smtp_user = os.environ.get("SMTP_USER", "").strip()
+    to_addr = args.to or os.environ.get("EMAIL_TO", "").strip() or smtp_user
     if not to_addr:
         to_addr = "preview@localhost" if args.dry_run else ""
     if not to_addr:
-        log("error: EMAIL_TO is not set (recipient address)")
+        log("error: EMAIL_TO (or SMTP_USER) is not set (recipient address)")
         return 1
-    from_addr = os.environ.get("EMAIL_FROM", "").strip() or os.environ.get("SMTP_USER", "").strip() or "newsy@localhost"
+    from_addr = os.environ.get("EMAIL_FROM", "").strip() or smtp_user or "newsy@localhost"
     msg = build_email(issue, build_dir, to_addr, from_addr)
 
     if args.dry_run:
