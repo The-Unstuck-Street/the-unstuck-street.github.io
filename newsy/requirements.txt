@@ -1,4 +1,6 @@
-# Milestone 0-1 (scaffold + collect): no LLM dependencies yet.
+# Newsy pipeline dependencies (collect -> enrich -> triage -> write -> images -> cards/render).
 feedparser==6.0.11
 PyYAML==6.0.2
 certifi>=2024.2.2
+pillow>=11
+jinja2>=3.1

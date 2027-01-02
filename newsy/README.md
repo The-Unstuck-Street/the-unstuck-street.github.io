@@ -10,9 +10,9 @@ theme. Python + GitHub Actions; no agent framework.
 - **M1 — Collect:** done (`src/collect.py`, no tokens).
 - **M2 — Triage + enrich:** done (`src/enrich.py` no tokens; `src/triage.py` one Gemini Flash call).
 - **M3 — Write issue JSON:** done (`src/write_issue.py`, one Gemini call; newspaper + card + LinkedIn copy).
-- M4 — Open-licensed images + credits — next.
-- M5 — Render: one-page newspaper `/news/` + archive, TLDR-style LinkedIn cards, draft email for approval.
-- M6 — GitHub Actions workflows + publish-after-approval + run report.
+- **M4 — Images + credits:** done (`src/images.py`; publisher images downloaded + localised, credited + linked; open-licence swap-in is a one-function change later).
+- **M5 — Render + email draft:** done (`src/build_site.py`, `src/cards.py`, `src/publish.py`, `src/send_draft.py`; newspaper + archive + TLDR cards + approval email).
+- **M6 — GitHub Actions:** done (`.github/workflows/newsy-weekly.yml` draft+email, `.github/workflows/newsy-publish.yml` publish after approval).
 
 ## Quickstart
 
@@ -92,6 +92,59 @@ present, in order, and the highlight must appear in the card headline.
 Model choice lives in `llm.write_model` (currently `gemini-3.5-flash-lite`, because
 `gemini-3.5-flash`/pro return 503/429 on the current key; override with `--model`).
 
+### M4 — Images and credits
+
+```bash
+# Downloads each story image into newsy/data/images/<date>/<id>.jpg,
+# normalises to JPEG (max 1600px), and adds local_image + image_credit to the issue JSON.
+.venv/bin/python newsy/src/images.py --date 2027-01-03
+```
+
+Current policy: publisher image, credited `Image: BBC News · Publisher image (all rights
+reserved) · source article` and linked to the article (same approach as TLDR-style cards).
+To switch to open-licensed images later, replace the lookup in `images.py`; the issue
+schema (`local_image`, `image_credit`) and everything downstream stay the same.
+
+### M5 — Build, cards, draft email, publish
+
+```bash
+# Draft bundle (nothing public changes): newspaper + local images + cards + preview
+.venv/bin/python newsy/src/build_site.py --date 2027-01-03
+
+# Preview / send the approval email (attach cards, inline newspaper images)
+.venv/bin/python newsy/src/send_draft.py --date 2027-01-03 --dry-run
+.venv/bin/python newsy/src/send_draft.py --date 2027-01-03
+
+# Publish ONLY after approval: latest -> /news/index.html, older -> /news/archive/
+.venv/bin/python newsy/src/publish.py --date 2027-01-03
+```
+
+- Draft bundle: `newsy/out/build/<date>/` (`news/index.html`, `cards/<date>/*.png`, `preview.txt`, `email-preview.html`).
+- `cards.py` draws 1080×1080 TLDR-style cards with Montserrat (fonts + OFL in `newsy/assets/fonts/`).
+- `publish.py` maintains `newsy/data/published.json`; the newest published date becomes
+  `/news/index.html`, every older date is rendered to `/news/archive/<date>.html`, plus
+  `/news/archive/index.html`, `/news/assets/<date>/`, `/news/cards/<date>/`. It also appends
+  published story URLs to `newsy/data/seen.json`.
+
+### M6 — GitHub Actions and approval gate
+
+Add repository secrets:
+
+| Secret | Purpose |
+| --- | --- |
+| `GOOGLE_API_KEY` | Gemini triage + write |
+| `EMAIL_TO`, `EMAIL_FROM` | draft recipient / sender |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | SMTP sending (Gmail app password works: `smtp.gmail.com`, `587`) |
+
+1. **Newsy weekly draft** (`.github/workflows/newsy-weekly.yml`) runs every Sunday
+   08:00 UTC (or manually): collect → enrich → triage → write → images → build → saves
+   draft issue data to the repo → emails YOU the newspaper draft + card attachments.
+   It does **not** touch `/news/`.
+2. Review the email. To approve, run **Publish Newsy issue**
+   (`.github/workflows/newsy-publish.yml`) with the issue date. It publishes the latest
+   issue, moves the previous one to the archive, copies the cards, updates `seen.json`,
+   and commits/pushes — GitHub Pages serves the update.
+
 ## Locked decisions
 
 - Newsy only for now; no Casey case section.
@@ -125,8 +178,15 @@ newsy/
     enrich.py             # M2: pool -> enriched pool (no tokens)
     triage.py             # M2: enriched -> triaged picks (Gemini Flash)
     write_issue.py        # M3: triaged -> issue JSON (Gemini)
+    images.py             # M4: download/localise story images + credits
+    build_site.py         # M5: draft bundle (newspaper HTML + cards + preview)
+    cards.py              # M5: TLDR-style 1080x1080 social cards (Pillow)
+    send_draft.py         # M5: email draft + cards for approval
+    publish.py            # M5/M6: publish approved issue, archive old ones, update seen
+  assets/fonts/           # Montserrat TTFs + OFL licence for cards
   templates/
-    newspaper.html.j2     # site-themed newspaper template (Jinja wiring in M5)
+    newspaper.html.j2     # site-themed newspaper template (Jinja)
+    archive.html.j2       # /news/archive/ index page
   data/
     seen.json             # URLs already published (read by collect)
     pool/                 # daily candidate pools: YYYY-MM-DD.json

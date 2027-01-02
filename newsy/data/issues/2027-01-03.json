@@ -28,7 +28,15 @@
     "usefulness": 5,
     "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/4cd7/live/e81d33e0-05c9-11f2-8bbd-7fc3ccdec2af.jpg",
     "image_alt": "Woman looks at handheld tablet device while standing next to a boiler",
-    "image_credit": null
+    "image_credit": {
+      "source": "BBC News",
+      "license": "Publisher image (all rights reserved)",
+      "page_url": "https://bbc.co.uk/news/articles/cmlyy8yv9z7yo",
+      "note": "Image from the publisher's article preview"
+    },
+    "local_image": "data/images/2027-01-03/07123b4f6db2.jpg",
+    "image_width": 1200,
+    "image_height": 675
   },
   "stories": [
     {
@@ -51,7 +59,15 @@
       "usefulness": 5,
       "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/cab8/live/33a6f690-fa6f-11f1-840a-f72beed61013.jpg",
       "image_alt": "A person holding a smartphone, looking at a budgeting app displaying recurring monthly subscription costs for various services",
-      "image_credit": null
+      "image_credit": {
+        "source": "BBC News",
+        "license": "Publisher image (all rights reserved)",
+        "page_url": "https://bbc.co.uk/news/articles/cq62p151y2exo",
+        "note": "Image from the publisher's article preview"
+      },
+      "local_image": "data/images/2027-01-03/a967a1e455ca.jpg",
+      "image_width": 1200,
+      "image_height": 675
     },
     {
       "id": "eb711d650e7c",
@@ -73,7 +89,15 @@
       "usefulness": 4,
       "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/f9a0/live/ce48cbe0-0570-11f2-ae76-e99a99eb498d.jpg",
       "image_alt": "Donald Trump and Canada's Mark Carney speak",
-      "image_credit": null
+      "image_credit": {
+        "source": "BBC News",
+        "license": "Publisher image (all rights reserved)",
+        "page_url": "https://bbc.co.uk/news/articles/cxr556j571y1o",
+        "note": "Image from the publisher's article preview"
+      },
+      "local_image": "data/images/2027-01-03/eb711d650e7c.jpg",
+      "image_width": 1200,
+      "image_height": 675
     },
     {
       "id": "06315aacef0e",
@@ -95,7 +119,15 @@
       "usefulness": 4,
       "image_url": "https://i.guim.co.uk/img/media/bcf148ecfd652da6411370ca4774a5431862079c/0_0_3333_2667/master/3333.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=9038451e7fd848e292d30a74d6f44749",
       "image_alt": "",
-      "image_credit": null
+      "image_credit": {
+        "source": "The Guardian",
+        "license": "Publisher image (all rights reserved)",
+        "page_url": "https://theguardian.com/law/2027/jan/01/pimlico-plumbers-mischief-avoid-classing-engineers-as-workers-supreme-court-rules",
+        "note": "Image from the publisher's article preview"
+      },
+      "local_image": "data/images/2027-01-03/06315aacef0e.jpg",
+      "image_width": 1200,
+      "image_height": 630
     },
     {
       "id": "5a46041a1837",
@@ -117,7 +149,15 @@
       "usefulness": 4,
       "image_url": "https://i.guim.co.uk/img/media/d06021569192df3c36a1d8ed15dd9e072eab9ab8/375_0_3750_3000/master/3750.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=c0616991fb48a10724d20dbb343d1bc1",
       "image_alt": "",
-      "image_credit": null
+      "image_credit": {
+        "source": "The Guardian",
+        "license": "Publisher image (all rights reserved)",
+        "page_url": "https://theguardian.com/technology/2027/jan/01/used-smartphones-secondhand-electronics",
+        "note": "Image from the publisher's article preview"
+      },
+      "local_image": "data/images/2027-01-03/5a46041a1837.jpg",
+      "image_width": 1200,
+      "image_height": 630
     },
     {
       "id": "06a67a88dca9",
@@ -139,7 +179,15 @@
       "usefulness": 3,
       "image_url": "https://i.guim.co.uk/img/media/cdb043105dca7a58d2798dd2d6c24afd49278d39/417_0_4168_3334/master/4168.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=016138df86b6db2fc2cdf9e7c4eca285",
       "image_alt": "",
-      "image_credit": null
+      "image_credit": {
+        "source": "The Guardian",
+        "license": "Publisher image (all rights reserved)",
+        "page_url": "https://theguardian.com/business/2026/dec/31/bt-to-scrap-charges-at-all-its-uk-phone-boxes",
+        "note": "Image from the publisher's article preview"
+      },
+      "local_image": "data/images/2027-01-03/06a67a88dca9.jpg",
+      "image_width": 1200,
+      "image_height": 630
     }
   ],
   "try_this_week": [
@@ -159,5 +207,6 @@
       }
     ],
     "serviceTier": "standard"
-  }
+  },
+  "images_updated_at": "2027-01-02T00:22:46+00:00"
 }

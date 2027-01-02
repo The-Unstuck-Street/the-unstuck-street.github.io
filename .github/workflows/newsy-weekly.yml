@@ -1,0 +1,81 @@
+name: Newsy weekly draft
+
+# Sunday morning: collect -> enrich -> triage -> write -> images -> draft build
+# -> save draft data -> email YOU the draft for approval.
+# Nothing is published to /news/ here. Run "Publish Newsy issue" to publish.
+
+on:
+  schedule:
+    - cron: "0 8 * * 0"   # Sunday 08:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: newsy-weekly
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r newsy/requirements.txt
+
+      - name: Collect RSS pool
+        run: python newsy/src/collect.py
+
+      - name: Enrich articles (no model calls)
+        run: python newsy/src/enrich.py
+
+      - name: Triage with Gemini
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: python newsy/src/triage.py
+
+      - name: Write issue JSON
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: python newsy/src/write_issue.py
+
+      - name: Fetch story images and credits
+        run: python newsy/src/images.py
+
+      - name: Build draft newspaper and LinkedIn cards
+        run: python newsy/src/build_site.py
+
+      - name: Upload draft preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: newsy-draft
+          path: newsy/out/build
+          if-no-files-found: error
+
+      - name: Save draft issue data for publishing
+        run: |
+          git config user.name "newsy-bot"
+          git config user.email "newsy-bot@users.noreply.github.com"
+          git add newsy/data/issues newsy/data/images
+          if ! git diff --cached --quiet; then
+            git commit -m "newsy: draft issue $(date -u +%F)"
+            git push
+          fi
+
+      - name: Email draft for approval
+        env:
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: python newsy/src/send_draft.py

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Unstuck Street — Weekly News</title>
-  <meta name="description" content="The week, made useful. A weekly read from The Unstuck Street." />
+  <title>Newsy Issue {{ "%03d"|format(issue.issue_number) }} — The Unstuck Street</title>
+  <meta name="description" content="{{ meta_description }}" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" />
   <style>
     :root {
@@ -106,6 +106,7 @@
       text-transform: uppercase;
       color: var(--g);
     }
+    .dateline a { text-underline-offset: 3px; }
 
     .section { padding: 32px 0; }
     .section + .section { border-top: 1px solid var(--l); }
@@ -156,6 +157,7 @@
         #dddad3;
     }
     .credit { margin-top: 8px; font-size: 11px; line-height: 1.5; color: var(--g); }
+    .credit a { text-underline-offset: 2px; }
     .kicker { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--g); margin-bottom: 10px; }
     .story h3 { font-size: clamp(24px, 3vw, 36px); line-height: 1.1; margin-bottom: 12px; }
     .story p { color: #222225; }
@@ -187,6 +189,7 @@
     footer .wrap { display: flex; justify-content: space-between; gap: 10px 32px; flex-wrap: wrap; align-items: baseline; }
     footer strong { font-weight: 700; }
     footer span { color: var(--g); }
+    footer a { text-underline-offset: 3px; }
 
     @media (max-width: 980px) {
       .lead { grid-template-columns: minmax(0, 1fr); }
@@ -211,7 +214,7 @@
     <symbol id="us" viewBox="0 0 118 80.14">
       <g transform="translate(0 0) scale(1.106941854493989) translate(0 71.19999694824219)">
         <path d="M31.700000762939453 1.2000000476837158Q16.799999237060547 1.2000000476837158 8.399999618530273 -7.099999785423279Q0.0 -15.399999618530273 0.0 -30.799999237060547V-70.0H16.200000762939453V-31.399999618530273Q16.200000762939453 -21.399999618530273 20.300000190734863 -17.0Q24.399999618530273 -12.600000381469727 31.800000190734863 -12.600000381469727Q39.20000076293945 -12.600000381469727 43.30000114440918 -17.0Q47.400001525878906 -21.399999618530273 47.400001525878906 -31.399999618530273V-47.0166130065918Q47.81283950805664 -42.2624626159668 49.93000411987305 -38.875Q52.492794036865234 -34.7745361328125 56.59637451171875 -32.26679611206055Q59.7265739440918 -30.35389518737793 63.370872497558594 -29.01093101501465Q63.163604736328125 -22.73316192626953 61.481468200683594 -17.7020320892334Q58.07691955566406 -19.197397232055664 55.34880828857422 -21.137388229370117Q55.149932861328125 -21.278810501098633 54.92746353149414 -21.379104614257812Q53.78791046142578 -21.892837524414062 52.96126747131348 -21.579927444458008Q52.13462448120117 -21.267017364501953 51.62089538574219 -20.127466201782227L46.12089538574219 -7.927464962005615Q45.306297302246094 -6.12054443359375 46.87980651855469 -4.915305137634277Q48.17265319824219 -3.9250378608703613 49.66555404663086 -3.0324783325195312Q42.34007263183594 1.2000000476837158 31.700000762939453 1.2000000476837158ZM60.702335357666016 -70.0Q54.3204460144043 -66.84004211425781 50.960182189941406 -61.722103118896484Q47.90500259399414 -57.068824768066406 47.400001525878906 -51.598541259765625V-70.0H60.702335357666016Z" fill="currentColor"/>
-        <path d="M76.9000015258789 1.2000000476837158Q68.5 1.2000000476837158 60.79999923706055 -1.0499999523162842Q53.099998474121094 -3.299999952316284 48.39999771118164 -6.900000095367432L53.89999771118164 -19.100000381469727Q58.39999771118164 -15.899999618530273 64.54999732971191 -13.849999904632568Q70.69999694824219 -11.800000190734863 77.0 -11.800000190734863Q81.79999542236328 -11.800000190734863 84.74999618530273 -12.75Q87.69999694824219 -13.699999809265137 89.0999984741211 -15.400000095367432Q90.5 -17.100000381469727 90.5 -19.299999237060547Q90.5 -22.100000381469727 88.29999923706055 -23.75Q86.0999984741211 -25.399999618530273 82.5 -26.449999809265137Q78.9000015258789 -27.5 74.54999923706055 -28.449999809265137Q70.19999694824219 -29.399999618530273 65.8499984741211 -30.800000190734863Q61.5 -32.20000076293945 57.89999961853027 -34.39999961853027Q54.29999923706055 -36.599998474121094 52.04999923706055 -40.19999885559082Q49.79999923706055 -43.79999923706055 49.79999923706055 -49.400001525878906Q49.79999923706055 -55.400001525878906 53.04999923706055 -60.35000228881836Q56.29999923706055 -65.30000305175781 62.85000038146973 -68.25Q69.4000015258789 -71.19999694824219 79.29999542236328 -71.19999694824219Q85.9000015258789 -71.19999694824219 92.29999923706055 -69.64999771118164Q98.69999694824219 -68.0999984741211 103.5999984741211 -65.0L98.5999984741211 -52.70000076293945Q93.69999694824219 -55.5 88.79999923706055 -56.85000038146973Q83.9000015258789 -58.20000076293945 79.20000076293945 -58.20000076293945Q74.5 -58.20000076293945 71.5 -57.10000038146973Q68.5 -56.0 67.20000076293945 -54.25Q65.9000015258789 -52.5 65.9000015258789 -50.20000076293945Q65.9000015258789 -47.5 68.0999984741211 -45.85000038146973Q70.29999542236328 -44.20000076293945 73.89999771118164 -43.20000076293945Q77.5 -42.20000076293945 81.8499984741211 -41.20000076293945Q86.19999694824219 -40.20000076293945 90.54999923706055 -38.89999961853027Q94.9000015258789 -37.599998474121094 98.5 -35.39999961853027Q102.0999984741211 -33.20000076293945 104.3499984741211 -29.600000381469727Q106.5999984741211 -26.0 106.5999984741211 -20.5Q106.5999984741211 -14.600000381469727 103.29999923706055 -9.700000286102295Q100.0 -4.800000190734863 93.45000076293945 -1.8000000715255737Q86.9000015258789 1.2000000476837158 76.9000015258789 1.2000000476837158Z" fill="currentColor"/>
+        <path d="M76.9000015258789 1.2000000476837158Q68.5 1.2000000476837158 60.79999923706055 -1.0499999523162842Q53.099998474121094 -3.299999952316284 48.39999771118164 -6.900000095367432L53.89999771118164 -19.100000381469727Q58.39999771118164 -15.899999618530273 64.54999732971191 -13.849999904632568Q70.69999694824219 -11.800000190734863 77.0 -11.800000190734863Q81.79999542236328 -11.800000190734863 84.74999618530273 -12.75Q87.69999694824219 -13.699999809265137 89.0999984741211 -15.400000095367432Q90.5 -17.100000381469727 90.5 -19.299999237060547Q90.5 -22.100000381469727 88.29999923706055 -23.75Q86.0999984741211 -25.399999618530273 82.5 -26.449999809265137Q78.9000015258789 -27.5 74.54999923706055 -28.449999809265137Q70.19999694824219 -29.399999809265137 65.8499984741211 -30.800000190734863Q61.5 -32.20000076293945 57.89999961853027 -34.39999961853027Q54.29999923706055 -36.599998474121094 52.04999923706055 -40.19999885559082Q49.79999923706055 -43.79999923706055 49.79999923706055 -49.400001525878906Q49.79999923706055 -55.400001525878906 53.04999923706055 -60.35000228881836Q56.29999923706055 -65.30000305175781 62.85000038146973 -68.25Q69.4000015258789 -71.19999694824219 79.29999542236328 -71.19999694824219Q85.9000015258789 -71.19999694824219 92.29999923706055 -69.64999771118164Q98.69999694824219 -68.0999984741211 103.5999984741211 -65.0L98.5999984741211 -52.70000076293945Q93.69999694824219 -55.5 88.79999542236328 -56.85000038146973Q83.9000015258789 -58.20000076293945 79.20000076293945 -58.20000076293945Q74.5 -58.20000076293945 71.5 -57.10000038146973Q68.5 -56.0 67.20000076293945 -54.25Q65.9000015258789 -52.5 65.9000015258789 -50.20000076293945Q65.9000015258789 -47.5 68.0999984741211 -45.85000038146973Q70.29999542236328 -44.20000076293945 73.89999771118164 -43.20000076293945Q77.5 -42.20000076293945 81.8499984741211 -41.20000076293945Q86.19999694824219 -40.20000076293945 90.54999923706055 -38.89999961853027Q94.9000015258789 -37.599998474121094 98.5 -35.39999961853027Q102.0999984741211 -33.20000076293945 104.3499984741211 -29.600000762939453Q106.5999984741211 -26.0 106.5999984741211 -20.5Q106.5999984741211 -14.600000381469727 103.29999923706055 -9.700000286102295Q100.0 -4.800000190734863 93.45000076293945 -1.8000000715255737Q86.9000015258789 1.2000000476837158 76.9000015258789 1.2000000476837158Z" fill="currentColor"/>
       </g>
     </symbol>
   </svg>
@@ -219,24 +222,25 @@
   <div class="paper">
     <header class="topbar">
       <div class="wrap">
-        <a class="brand" href="https://the-unstuck-street.github.io" aria-label="The Unstuck Street">
+        <a class="brand" href="{{ home_href }}" aria-label="The Unstuck Street">
           <svg aria-hidden="true" focusable="false"><use href="#us"/></svg>
           <span>The Unstuck Street</span>
         </a>
-        <div class="issue-meta">Weekly News · Issue 001 · Sunday, 4 January 2027</div>
+        <div class="issue-meta">Weekly News · Issue {{ "%03d"|format(issue.issue_number) }} · {{ issue_date_long }}</div>
       </div>
     </header>
 
     <main>
+      {% set lead = stories[0] %}
       <section class="masthead">
         <div class="wrap">
           <p class="eyebrow">Newsy / The weekly read</p>
           <h1>The week,<br />made useful.</h1>
           <p class="dek">A short weekly read on what happened, why it matters, and what you can do with it. No filler — the page count follows the news.</p>
           <div class="dateline">
-            <span>Sunday, 4 January 2027</span>
-            <span>Issue 001</span>
-            <span>Next issue: Sunday, 11 January 2027</span>
+            <span>{{ issue_date_long }}</span>
+            <span>Issue {{ "%03d"|format(issue.issue_number) }}</span>
+            <span>Next issue: {{ next_issue_long }}</span>
           </div>
         </div>
       </section>
@@ -245,60 +249,67 @@
         <div class="wrap">
           <div class="section-label">
             <h2>Lead story</h2>
-            <span>Read time: 2 min</span>
+            <span>Read time: {{ read_time }} min</span>
           </div>
           <div class="lead">
             <figure>
-              <div class="photo"><div class="placeholder">Lead image [16:9]</div></div>
-              <figcaption class="credit">Image: [Source / creator] · [License] · [Link]</figcaption>
+              <div class="photo">
+                {% if lead.has_image %}
+                <img src="{{ asset_prefix }}assets/{{ issue.issue_date }}/{{ lead.id }}.jpg" alt="{{ lead.image_alt or lead.headline }}" />
+                {% else %}
+                <div class="placeholder">Image unavailable</div>
+                {% endif %}
+              </div>
+              <figcaption class="credit">Image: {{ lead.credit_source }} · {{ lead.credit_license }}{% if lead.url %} · <a href="{{ lead.url }}">source article</a>{% endif %}</figcaption>
             </figure>
             <article class="story">
-              <p class="kicker">[Source name] · [Date]</p>
-              <h3>[Lead headline goes here: clear, specific, useful]</h3>
-              <p class="summary">[2–4 sentences. What happened? Keep it factual and plain. Include the key number, name, or change that makes this worth knowing.]</p>
-              <p class="summary">[Optional second paragraph for context. Who is affected, and what changed this week?]</p>
-              <div class="takeaway"><strong>How you can use it</strong>[One concrete action or lesson. What should a reader do, watch, try, or avoid because of this?]</div>
-              <p class="source">Source: <a href="https://example.com">[Article title / publisher]</a></p>
+              <p class="kicker">{{ lead.kicker }}</p>
+              <h3>{{ lead.headline }}</h3>
+              {% for para in lead.summary %}
+              <p class="summary">{{ para }}</p>
+              {% endfor %}
+              <div class="takeaway"><strong>How you can use it</strong>{{ lead.how_to_use }}</div>
+              <p class="source">Source: <a href="{{ lead.url }}">{{ lead.credit_source }} — {{ lead.original_title }}</a></p>
             </article>
           </div>
         </div>
       </section>
 
+      {% if stories|length > 1 %}
       <section class="section">
         <div class="wrap">
           <div class="section-label">
             <h2>This week</h2>
-            <span>3 stories — add or remove based on the week</span>
+            <span>{{ stories|length - 1 }} stor{{ "y" if stories|length - 1 == 1 else "ies" }}</span>
           </div>
           <div class="grid">
+            {% for story in stories[1:] %}
             <article class="story">
-              <figure><div class="photo"><div class="placeholder">Story image [4:3]</div></div><figcaption class="credit">Image: [Source] · [License]</figcaption></figure>
-              <p class="kicker">[Source] · [Date]</p>
-              <h3>[Story headline]</h3>
-              <p class="summary">[What happened, in 2–3 sentences.]</p>
-              <div class="takeaway"><strong>How you can use it</strong>[Practical takeaway.]</div>
-              <p class="source">Source: <a href="https://example.com">[Publisher]</a></p>
+              <figure>
+                <div class="photo">
+                  {% if story.has_image %}
+                  <img src="{{ asset_prefix }}assets/{{ issue.issue_date }}/{{ story.id }}.jpg" alt="{{ story.image_alt or story.headline }}" loading="lazy" />
+                  {% else %}
+                  <div class="placeholder">Image unavailable</div>
+                  {% endif %}
+                </div>
+                <figcaption class="credit">Image: {{ story.credit_source }} · {{ story.credit_license }}{% if story.url %} · <a href="{{ story.url }}">source</a>{% endif %}</figcaption>
+              </figure>
+              <p class="kicker">{{ story.kicker }}</p>
+              <h3>{{ story.headline }}</h3>
+              {% for para in story.summary %}
+              <p class="summary">{{ para }}</p>
+              {% endfor %}
+              <div class="takeaway"><strong>How you can use it</strong>{{ story.how_to_use }}</div>
+              <p class="source">Source: <a href="{{ story.url }}">{{ story.credit_source }}</a></p>
             </article>
-            <article class="story">
-              <figure><div class="photo"><div class="placeholder">Story image [4:3]</div></div><figcaption class="credit">Image: [Source] · [License]</figcaption></figure>
-              <p class="kicker">[Source] · [Date]</p>
-              <h3>[Story headline]</h3>
-              <p class="summary">[What happened, in 2–3 sentences.]</p>
-              <div class="takeaway"><strong>How you can use it</strong>[Practical takeaway.]</div>
-              <p class="source">Source: <a href="https://example.com">[Publisher]</a></p>
-            </article>
-            <article class="story">
-              <figure><div class="photo"><div class="placeholder">Story image [4:3]</div></div><figcaption class="credit">Image: [Source] · [License]</figcaption></figure>
-              <p class="kicker">[Source] · [Date]</p>
-              <h3>[Story headline]</h3>
-              <p class="summary">[What happened, in 2–3 sentences.]</p>
-              <div class="takeaway"><strong>How you can use it</strong>[Practical takeaway.]</div>
-              <p class="source">Source: <a href="https://example.com">[Publisher]</a></p>
-            </article>
+            {% endfor %}
           </div>
         </div>
       </section>
+      {% endif %}
 
+      {% if try_this_week %}
       <section class="try">
         <div class="wrap">
           <div class="section-label">
@@ -306,18 +317,20 @@
             <span>Small, practical moves</span>
           </div>
           <div class="try-grid">
-            <div class="try-item"><span class="n">01</span><p>[A small action a reader can take in 10–30 minutes, based on this week's stories.]</p></div>
-            <div class="try-item"><span class="n">02</span><p>[A tool, habit, or question to try.]</p></div>
-            <div class="try-item"><span class="n">03</span><p>[Something to watch or learn more about.]</p></div>
+            {% for item in try_this_week %}
+            <div class="try-item"><span class="n">{{ "%02d"|format(loop.index) }}</span><p>{{ item }}</p></div>
+            {% endfor %}
           </div>
         </div>
       </section>
+      {% endif %}
     </main>
 
     <footer>
       <div class="wrap">
         <strong>The Unstuck Street</strong>
         <span>An independent project. Find the bottleneck. Fix it.</span>
+        <span><a href="{{ archive_href }}">All issues</a></span>
       </div>
     </footer>
   </div>
