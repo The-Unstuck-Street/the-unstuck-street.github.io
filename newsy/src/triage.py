@@ -21,11 +21,14 @@ import argparse
 import json
 import os
 import re
+import ssl
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+import certifi
 
 from common import (
     DATA_DIR,
@@ -40,6 +43,7 @@ from common import (
 )
 
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 
 DEFAULTS = {
     "max_stories": 6,
@@ -47,7 +51,7 @@ DEFAULTS = {
     "prompt_chars": 650,
     "temperature": 0.2,
     "max_output_tokens": 4096,
-    "thinking_budget": 0,
+    "thinking_budget": None,
     "max_attempts": 3,
 }
 
@@ -81,7 +85,8 @@ SYSTEM_PROMPT = (
     "deadline that affects work, money, technology or business. Prefer practical impact for small "
     "businesses and ordinary workers over celebrity, sport, generic crime, political theatre and "
     "minor gadget reviews. Pick one story per underlying event, never two items about the same "
-    "announcement. The lead is the story with the widest practical impact this week. "
+    "announcement. The lead is the story with the widest practical impact this week; include the "
+    "lead as the FIRST entry in stories and set lead_id to that same id. "
     "Only use candidate IDs from the list. Never invent an ID."
 )
 
@@ -110,7 +115,8 @@ def build_prompt(items: list[dict], cfg: dict) -> str:
     min_stories = int(cfg["min_stories"])
     lines = [
         f"Choose the lead plus up to {max_stories - 1} further stories "
-        f"(total between {min_stories} and {max_stories}; pick fewer only if the pool is weak).",
+        f"(total between {min_stories} and {max_stories}; pick fewer only if the pool is weak). "
+        "Put the lead first in stories and set lead_id to its id.",
         "Candidates:",
         "",
     ]
@@ -154,7 +160,7 @@ def call_gemini(model: str, api_key: str, prompt: str, cfg: dict) -> tuple[dict,
             "x-goog-api-key": api_key,
         })
         try:
-            with urlopen(req, timeout=120) as resp:
+            with urlopen(req, timeout=120, context=SSL_CONTEXT) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
             break
         except HTTPError as exc:
@@ -236,6 +242,13 @@ def heuristic_pick(items: list[dict], cfg: dict) -> dict:
     }
 
 
+def clip(text: str, limit: int) -> str:
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",.;:—-") + "…"
+
+
 def validate_picks(raw: dict, items: list[dict], cfg: dict) -> tuple[list[dict], str | None]:
     """Return ordered picks with triage metadata; drop unknown/duplicate IDs."""
     by_id = {it["id"]: it for it in items}
@@ -249,10 +262,14 @@ def validate_picks(raw: dict, items: list[dict], cfg: dict) -> tuple[list[dict],
         if sid not in by_id or sid in seen:
             continue
         seen.add(sid)
+        try:
+            usefulness = int(entry.get("usefulness", 3) or 3)
+        except (TypeError, ValueError):
+            usefulness = 3
         meta = {
-            "topic": str(entry.get("topic", "")).strip()[:60],
-            "why_it_matters": str(entry.get("why_it_matters", "")).strip()[:160],
-            "usefulness": max(1, min(5, int(entry.get("usefulness", 3) or 3))),
+            "topic": clip(entry.get("topic", ""), 60),
+            "why_it_matters": clip(entry.get("why_it_matters", ""), 160),
+            "usefulness": max(1, min(5, usefulness)),
         }
         picks.append({**by_id[sid], "triage": meta})
         if len(picks) >= max_stories:
@@ -266,7 +283,7 @@ def validate_picks(raw: dict, items: list[dict], cfg: dict) -> tuple[list[dict],
     elif lead_id in {p["id"] for p in picks}:
         picks.sort(key=lambda p: 0 if p["id"] == lead_id else 1)
 
-    editor_note = str(raw.get("editor_note", "")).strip()[:400]
+    editor_note = clip(raw.get("editor_note", ""), 400)
     return picks, editor_note or None
 
 
