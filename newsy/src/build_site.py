@@ -23,6 +23,7 @@ import math
 import shutil
 from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import urlparse
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -62,6 +63,17 @@ def story_date(iso: str | None) -> str:
     return f"{d.day} {d.strftime('%b %Y')}"
 
 
+def safe_url(value: object) -> str:
+    """Only allow absolute http(s) URLs in generated links (blocks javascript:, data:, etc.)."""
+    try:
+        parsed = urlparse(str(value or "").strip())
+    except ValueError:
+        return ""
+    if parsed.scheme.lower() in ("http", "https") and parsed.netloc:
+        return parsed.geturl()
+    return ""
+
+
 def make_env() -> Environment:
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATE_DIR)),
@@ -71,6 +83,7 @@ def make_env() -> Environment:
     )
     env.filters["longdate"] = long_date
     env.filters["storydate"] = story_date
+    env.filters["safe_url"] = safe_url
     return env
 
 

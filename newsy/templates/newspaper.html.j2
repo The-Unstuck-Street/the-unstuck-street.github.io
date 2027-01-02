@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Newsy Issue {{ "%03d"|format(issue.issue_number) }} — The Unstuck Street</title>
   <meta name="description" content="{{ meta_description }}" />
@@ -232,6 +234,7 @@
 
     <main>
       {% set lead = stories[0] %}
+      {% set lead_url = lead.url|safe_url %}
       <section class="masthead">
         <div class="wrap">
           <p class="eyebrow">Newsy / The weekly read</p>
@@ -260,7 +263,7 @@
                 <div class="placeholder">Image unavailable</div>
                 {% endif %}
               </div>
-              <figcaption class="credit">Image: {{ lead.credit_source }} · {{ lead.credit_license }}{% if lead.url %} · <a href="{{ lead.url }}">source article</a>{% endif %}</figcaption>
+              <figcaption class="credit">Image: {{ lead.credit_source }} · {{ lead.credit_license }}{% if lead_url %} · <a href="{{ lead_url }}" rel="nofollow noopener noreferrer">source article</a>{% endif %}</figcaption>
             </figure>
             <article class="story">
               <p class="kicker">{{ lead.kicker }}</p>
@@ -269,7 +272,7 @@
               <p class="summary">{{ para }}</p>
               {% endfor %}
               <div class="takeaway"><strong>How you can use it</strong>{{ lead.how_to_use }}</div>
-              <p class="source">Source: <a href="{{ lead.url }}">{{ lead.credit_source }} — {{ lead.original_title }}</a></p>
+              <p class="source">Source: {% if lead_url %}<a href="{{ lead_url }}" rel="nofollow noopener noreferrer">{{ lead.credit_source }} — {{ lead.original_title }}</a>{% else %}{{ lead.credit_source }} — {{ lead.original_title }}{% endif %}</p>
             </article>
           </div>
         </div>
@@ -284,6 +287,7 @@
           </div>
           <div class="grid">
             {% for story in stories[1:] %}
+            {% set story_url = story.url|safe_url %}
             <article class="story">
               <figure>
                 <div class="photo">
@@ -293,7 +297,7 @@
                   <div class="placeholder">Image unavailable</div>
                   {% endif %}
                 </div>
-                <figcaption class="credit">Image: {{ story.credit_source }} · {{ story.credit_license }}{% if story.url %} · <a href="{{ story.url }}">source</a>{% endif %}</figcaption>
+                <figcaption class="credit">Image: {{ story.credit_source }} · {{ story.credit_license }}{% if story_url %} · <a href="{{ story_url }}" rel="nofollow noopener noreferrer">source</a>{% endif %}</figcaption>
               </figure>
               <p class="kicker">{{ story.kicker }}</p>
               <h3>{{ story.headline }}</h3>
@@ -301,7 +305,7 @@
               <p class="summary">{{ para }}</p>
               {% endfor %}
               <div class="takeaway"><strong>How you can use it</strong>{{ story.how_to_use }}</div>
-              <p class="source">Source: <a href="{{ story.url }}">{{ story.credit_source }}</a></p>
+              <p class="source">Source: {% if story_url %}<a href="{{ story_url }}" rel="nofollow noopener noreferrer">{{ story.credit_source }}</a>{% else %}{{ story.credit_source }}{% endif %}</p>
             </article>
             {% endfor %}
           </div>
