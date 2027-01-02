@@ -1,5 +1,5 @@
 # Newsy pipeline dependencies, pinned to the tested versions.
-feedparser==6.0.11
+feedparser==6.0.14
 PyYAML==6.0.2
 certifi==2026.11.20
 pillow==13.0.0
