@@ -2,7 +2,9 @@ name: Newsy weekly
 
 # Sunday morning: collect -> enrich -> triage -> write -> images -> build
 # -> save issue data -> email the issue.
-# Nothing is published to /news/ here. Run "Publish Newsy issue" to publish.
+# Nothing is published to /news/ here. Replying "approve" to the email
+# triggers "Newsy review replies" (newsy-review.yml) to publish it; replying
+# "No" refetches fresh stories and emails a new draft.
 
 on:
   schedule:
@@ -104,3 +106,12 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
         run: python newsy/src/send_draft.py
+
+      - name: Save review state
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          git add newsy/data/review.json
+          if ! git diff --cached --quiet; then
+            git commit -m "newsy: record pending review for $(date -u +%F)"
+            git push
+          fi

@@ -41,6 +41,7 @@ SRC_DIR = Path(__file__).resolve().parent
 NEWSY_DIR = SRC_DIR.parent
 DEFAULT_CONFIG = NEWSY_DIR / "config.yaml"
 SEEN_PATH = NEWSY_DIR / "data" / "seen.json"
+REJECTED_PATH = NEWSY_DIR / "data" / "rejected.json"
 
 USER_AGENT = "Newsy/0.1 (+https://the-unstuck-street.github.io)"
 SUMMARY_CHARS = 320
@@ -150,6 +151,19 @@ def parse_published(entry) -> datetime | None:
 
 
 def load_seen(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        log(f"warning: could not read {path}: {exc}")
+        return set()
+    urls = data.get("urls", []) if isinstance(data, dict) else data
+    return {canonical_url(u) for u in urls if isinstance(u, str) and u.strip()}
+
+
+def load_rejected(path: Path) -> set[str]:
+    """URLs the reader said No to. Excluded like seen URLs until the story passes."""
     if not path.exists():
         return set()
     try:
@@ -299,7 +313,10 @@ def main(argv: list[str] | None = None) -> int:
     issue_date = args.date or now.astimezone(tz).date().isoformat()
 
     seen = load_seen(SEEN_PATH)
-    report = collect(config, seen, now, max_pool=args.max_pool)
+    rejected = load_rejected(REJECTED_PATH)
+    if rejected:
+        log(f"Excluding {len(rejected)} rejected story URL(s)")
+    report = collect(config, seen | rejected, now, max_pool=args.max_pool)
     report["issue_date"] = issue_date
 
     failed = [f for f in report["feeds"] if f["status"] == "error"]

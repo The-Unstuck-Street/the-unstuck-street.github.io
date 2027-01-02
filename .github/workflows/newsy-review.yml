@@ -1,0 +1,79 @@
+name: Newsy review replies
+
+# Checks the mailbox for a reply to the latest emailed draft:
+#   "approve" -> publish that issue to /news/
+#   "No"      -> reject its stories, refetch fresh ones and email a new draft
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # check every 15 minutes
+  workflow_dispatch:
+    inputs:
+      decision:
+        description: "Manual override: approve or no (optional)"
+        required: false
+        type: choice
+        options:
+          - ""
+          - approve
+          - no
+
+permissions:
+  contents: write
+
+concurrency:
+  group: newsy-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r newsy/requirements.txt
+
+      - name: Check replies and apply decision
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          REVIEW_DECISION: ${{ inputs.decision }}
+        run: |
+          if [ -n "$REVIEW_DECISION" ]; then
+            python newsy/src/review_reply.py --decision "$REVIEW_DECISION"
+          else
+            python newsy/src/review_reply.py
+          fi
+
+      - name: Commit and push result
+        run: |
+          git config user.name "newsy-bot"
+          git config user.email "newsy-bot@users.noreply.github.com"
+          git add news newsy/data
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "newsy: process email review reply"
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase
+            sleep 2
+          done
+          echo "Failed to push after 3 attempts"
+          exit 1

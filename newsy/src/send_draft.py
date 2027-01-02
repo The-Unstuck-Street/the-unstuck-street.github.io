@@ -2,13 +2,14 @@
 """Newsy - send_draft.py (Milestone 5/6, no model calls).
 
 Emails the built issue to the owner. Nothing is published to /news/ by this
-script — publish.py handles that.
+script — the owner replies "approve" to publish, or "No" to refetch a fresh
+draft (processed by review_reply.py).
 
 The email contains:
   - the full one-page newspaper as the HTML body (images embedded inline)
   - the plain-text preview
   - every LinkedIn card attached as a PNG
-  - a link to the "Publish Newsy issue" GitHub Actions workflow (if a repo URL is known)
+  - reply instructions ("approve" to publish, "No" for a fresh draft)
 
 Config comes from the environment / newsy/.env:
     EMAIL_TO        recipient (your email)
@@ -17,7 +18,6 @@ Config comes from the environment / newsy/.env:
     SMTP_PORT       default 587 (STARTTLS)
     SMTP_USER       SMTP username (e.g. your Gmail address)
     SMTP_PASS       SMTP password / Gmail app password
-    GITHUB_REPOSITORY optional "owner/repo" (else read from git remote)
 
 Usage:
     python3 newsy/src/send_draft.py --date 2027-01-03 --dry-run
@@ -28,9 +28,7 @@ from __future__ import annotations
 import argparse
 import mimetypes
 import os
-import re
 import smtplib
-import subprocess
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 from pathlib import Path
@@ -46,32 +44,10 @@ from common import (
     show_path,
 )
 from build_site import build_draft, long_date
+from review_state import load_state, next_revision, record_sent_draft
 
-REPO_ROOT = NEWSY_DIR.parent
-
-
-def github_repo() -> str:
-    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
-    if repo:
-        return repo
-    try:
-        url = subprocess.check_output(
-            ["git", "-C", str(REPO_ROOT), "remote", "get-url", "origin"],
-            stderr=subprocess.DEVNULL, text=True, timeout=5,
-        ).strip()
-    except Exception:
-        return ""
-    m = re.search(r"github\.com[:/]([^/]+/[^/.]+)(?:\.git)?$", url)
-    return m.group(1) if m else ""
-
-
-def publish_url(repo: str) -> str:
-    if not repo:
-        return ""
-    return f"https://github.com/{repo}/actions/workflows/newsy-publish.yml"
-
-
-def build_email(issue: dict, build_dir: Path, to_addr: str, from_addr: str) -> EmailMessage:
+def build_email(issue: dict, build_dir: Path, to_addr: str, from_addr: str,
+                revision: int = 1) -> EmailMessage:
     issue_date = issue["issue_date"]
     issue_no = int(issue.get("issue_number") or 0)
     html_path = build_dir / "news" / "index.html"
@@ -79,19 +55,24 @@ def build_email(issue: dict, build_dir: Path, to_addr: str, from_addr: str) -> E
     preview_path = build_dir / "preview.txt"
     preview_text = preview_path.read_text(encoding="utf-8") if preview_path.exists() else ""
 
+    subject = f"Newsy — Issue {issue_no:03d} — {long_date(issue_date)}"
+    if revision > 1:
+        subject += f" (revised draft {revision})"
+
     msg = EmailMessage()
-    msg["Subject"] = f"Newsy — Issue {issue_no:03d} — {long_date(issue_date)}"
+    msg["Subject"] = subject
     msg["From"] = from_addr
     msg["To"] = to_addr
+    msg["Reply-To"] = to_addr
     msg["Date"] = formatdate(localtime=True)
     msg["Message-ID"] = make_msgid(domain="newsy.local")
     msg.set_content(
         "Newsy — Issue {n:03d} — {date}\n\n"
-        "Open the HTML version of this email for the full newspaper.\n"
-        "Publish with the Publish Newsy issue workflow: {url}\n\n"
+        "Open the HTML version of this email for the full newspaper.\n\n"
+        'Reply to this email with the word "approve" to publish this issue.\n'
+        'Reply with "No" to skip these stories and get a fresh draft.\n\n'
         "---\n\n{preview}\n".format(
             n=issue_no, date=long_date(issue_date),
-            url=publish_url(github_repo()) or "(GitHub Actions → Publish Newsy issue)",
             preview=preview_text,
         )
     )
@@ -115,8 +96,9 @@ def build_email(issue: dict, build_dir: Path, to_addr: str, from_addr: str) -> E
         f'<div style="background:#0d0d0f;color:#fff;font:600 13px/1.5 Montserrat,Arial,sans-serif;'
         f'padding:14px 20px;text-align:center;letter-spacing:.04em;">'
         f'NEWSY — Issue {issue_no:03d} · {long_date(issue_date)}'
-        + (f' · <a href="{publish_url(github_repo())}" style="color:#b6f05a;">Publish issue →</a>'
-           if github_repo() else '')
+        f' · Reply <span style="color:#b6f05a;">approve</span> to publish'
+        f' · Reply <span style="color:#b6f05a;">No</span> for a fresh draft'
+        + (f' · revised draft {revision}' if revision > 1 else '')
         + '</div>'
     )
     html = html.replace("<body>", "<body>\n" + banner, 1)
@@ -173,15 +155,18 @@ def main(argv: list[str] | None = None) -> int:
         log("error: EMAIL_TO (or SMTP_USER) is not set (recipient address)")
         return 1
     from_addr = os.environ.get("EMAIL_FROM", "").strip() or smtp_user or "newsy@localhost"
-    msg = build_email(issue, build_dir, to_addr, from_addr)
+    revision = next_revision(load_state(), issue_date)
+    msg = build_email(issue, build_dir, to_addr, from_addr, revision=revision)
 
     if args.dry_run:
         out = build_dir / "email-preview.html"
         html_part = msg.get_body(preferencelist=("html",))
         out.write_text(html_part.get_content() if html_part else "", encoding="utf-8")
         attachments = [p.get_filename() for p in msg.iter_attachments()]
-        print(f"Dry run: issue {int(issue.get('issue_number') or 0):03d} ({issue_date})")
+        print(f"Dry run: issue {int(issue.get('issue_number') or 0):03d} ({issue_date}), revision {revision}")
+        print(f"Subject: {msg['Subject']}")
         print(f"Would email {to_addr} with {len(attachments)} attachment(s): {', '.join(attachments)}")
+        print('Instructions: reply "approve" to publish or "No" for a fresh draft')
         print(f"Email preview HTML: {show_path(out)}")
         return 0
 
@@ -203,7 +188,9 @@ def main(argv: list[str] | None = None) -> int:
             server.starttls()
             server.login(user, password)
             server.send_message(msg)
+    record_sent_draft(issue, str(msg["Message-ID"]), str(msg["Subject"]), revision)
     print(f"Sent draft email for Issue {int(issue.get('issue_number') or 0):03d} ({issue_date}) to {to_addr}")
+    print(f'  revision  : {revision} (awaiting reply "approve" or "No")')
     return 0
 
 

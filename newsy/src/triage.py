@@ -139,7 +139,23 @@ def _is_tech_pick(pick: dict) -> bool:
     return is_tech_story(pick) or "tech" in str(meta.get("topic", "")).lower()
 
 
-def build_prompt(items: list[dict], cfg: dict) -> str:
+def load_rejected(path: Path | None = None) -> tuple[set[str], list[str]]:
+    """Return rejected story URLs and titles (reader said No to an earlier draft)."""
+    path = path or (DATA_DIR / "rejected.json")
+    if not path.exists():
+        return set(), []
+    try:
+        data = read_json(path)
+    except SystemExit:
+        return set(), []
+    if not isinstance(data, dict):
+        return set(), []
+    urls = {str(u).strip() for u in data.get("urls", []) if str(u).strip()}
+    titles = [str(t).strip() for t in data.get("titles", []) if str(t).strip()]
+    return urls, titles
+
+
+def build_prompt(items: list[dict], cfg: dict, rejected_titles: list[str] | None = None) -> str:
     limit = int(cfg["prompt_chars"])
     max_stories = int(cfg["max_stories"])
     min_stories = int(cfg["min_stories"])
@@ -151,6 +167,12 @@ def build_prompt(items: list[dict], cfg: dict) -> str:
         f"Mandatory: include at least {min_tech} technology stories (Technology feeds, TechCrunch, "
         "or clearly about AI, software, hardware, chips, cybersecurity, internet platforms or "
         "startups). Put the lead first, then the tech picks, then the remaining stories.",
+    ]
+    if rejected_titles:
+        lines.append("The reader rejected these topics earlier; pick DIFFERENT stories:")
+        for title in rejected_titles[-12:]:
+            lines.append(f"- {clip(title, 100)}")
+    lines += [
         "Candidates:",
         "",
     ]
@@ -407,6 +429,12 @@ def main(argv: list[str] | None = None) -> int:
     enriched = read_json(enriched_path)
     issue_date = enriched.get("issue_date") or enriched_path.stem
     items = enriched.get("items", [])
+    rejected_urls, rejected_titles = load_rejected()
+    if rejected_urls:
+        before = len(items)
+        items = [it for it in items if str(it.get("url", "")).strip() not in rejected_urls]
+        if len(items) != before:
+            log(f"Triage: excluded {before - len(items)} rejected candidate(s)")
     if not items:
         log("error: enriched pool has no items")
         return 1
@@ -425,7 +453,7 @@ def main(argv: list[str] | None = None) -> int:
             log("error: GOOGLE_API_KEY is not set (put it in newsy/.env or the environment)")
             log("hint: use --no-llm for a keyless heuristic test run")
             return 1
-        prompt = build_prompt(items, cfg)
+        prompt = build_prompt(items, cfg, rejected_titles)
         log(f"Triage: {len(items)} candidates, prompt {len(prompt)} chars, model {model}")
         raw, usage = call_gemini(model, api_key, prompt, cfg)
 
