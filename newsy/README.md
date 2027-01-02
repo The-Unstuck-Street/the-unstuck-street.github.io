@@ -11,8 +11,8 @@ theme. Python + GitHub Actions; no agent framework.
 - **M2 — Triage + enrich:** done (`src/enrich.py` no tokens; `src/triage.py` one Gemini Flash call).
 - **M3 — Write issue JSON:** done (`src/write_issue.py`, one Gemini call; newspaper + card + LinkedIn copy).
 - **M4 — Images + credits:** done (`src/images.py`; publisher images downloaded + localised, credited + linked; open-licence swap-in is a one-function change later).
-- **M5 — Render + email draft:** done (`src/build_site.py`, `src/cards.py`, `src/publish.py`, `src/send_draft.py`; newspaper + archive + TLDR cards + approval email).
-- **M6 — GitHub Actions:** done (`.github/workflows/newsy-weekly.yml` draft+email, `.github/workflows/newsy-publish.yml` publish after approval).
+- **M5 — Render + email + publish:** done (`src/build_site.py`, `src/cards.py`, `src/publish.py`, `src/send_draft.py`; newspaper + archive + TLDR cards + issue email).
+- **M6 — GitHub Actions:** done (`.github/workflows/newsy-weekly.yml` weekly issue + email, `.github/workflows/newsy-publish.yml` publishes the chosen issue date).
 
 ## Quickstart
 
@@ -67,6 +67,9 @@ published, so the same story is not reused in a later issue:
   items plus `triage.topic`, `why_it_matters`, `usefulness`), `editor_note`, skipped count
   and token usage. Only `triage.prompt_chars` of each candidate is sent; unknown or
   duplicate IDs returned by the model are dropped, and the lead is forced to be in the list.
+  Tech is a main section: the prompt asks for at least two tech stories and
+  `min_tech_stories` (default 2 in `config.yaml`) is enforced by swapping in the best tech
+  candidates and featuring them right after the lead if the model returns fewer.
 - `--no-llm` is a keyword/recency fallback for local testing without a key; it cannot
   tell that two headlines are the same story, so do not publish its picks.
 
@@ -105,21 +108,21 @@ reserved) · source article` and linked to the article (same approach as TLDR-st
 To switch to open-licensed images later, replace the lookup in `images.py`; the issue
 schema (`local_image`, `image_credit`) and everything downstream stay the same.
 
-### M5 — Build, cards, draft email, publish
+### M5 — Build, cards, email, publish
 
 ```bash
-# Draft bundle (nothing public changes): newspaper + local images + cards + preview
+# Issue bundle (nothing public changes): newspaper + local images + cards + preview
 .venv/bin/python newsy/src/build_site.py --date 2027-01-03
 
-# Preview / send the approval email (attach cards, inline newspaper images)
+# Preview / send the issue email (attach cards, inline newspaper images)
 .venv/bin/python newsy/src/send_draft.py --date 2027-01-03 --dry-run
 .venv/bin/python newsy/src/send_draft.py --date 2027-01-03
 
-# Publish ONLY after approval: latest -> /news/index.html, older -> /news/archive/
+# Publish the issue: latest -> /news/index.html, older -> /news/archive/
 .venv/bin/python newsy/src/publish.py --date 2027-01-03
 ```
 
-- Draft bundle: `newsy/out/build/<date>/` (`news/index.html`, `cards/<date>/*.png`, `preview.txt`, `email-preview.html`).
+- Build bundle: `newsy/out/build/<date>/` (`news/index.html`, `cards/<date>/*.png`, `preview.txt`, `email-preview.html`).
 - `cards.py` draws 1080×1080 TLDR-style cards with Montserrat (fonts + OFL in `newsy/assets/fonts/`).
 - `publish.py` maintains `newsy/data/published.json`; the newest published date becomes
   `/news/index.html`, every older date is rendered to `/news/archive/<date>.html`, plus
@@ -129,43 +132,41 @@ schema (`local_image`, `image_credit`) and everything downstream stay the same.
   `newsy/out/` (cards, PDF, contact sheet) so they don't linger on the device; the
   published copies stay in `/news/cards/<date>/`. Pass `--keep-cards` to skip cleanup.
 
-### M6 — GitHub Actions and approval gate
+### M6 — GitHub Actions
 
 Add repository secrets:
 
 | Secret | Purpose |
 | --- | --- |
 | `GOOGLE_API_KEY` | Gemini triage + write |
-| `EMAIL_TO`, `EMAIL_FROM` | draft recipient / sender |
+| `EMAIL_TO`, `EMAIL_FROM` | issue recipient / sender |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | SMTP sending (Gmail app password works: `smtp.gmail.com`, `587`) |
 
-1. **Newsy weekly draft** (`.github/workflows/newsy-weekly.yml`) runs every Sunday
+1. **Newsy weekly** (`.github/workflows/newsy-weekly.yml`) runs every Sunday
    08:00 UTC (or manually): collect → enrich → triage → write → images → build → saves
-   draft issue data to the repo → emails YOU the newspaper draft + card attachments.
+   issue data to the repo → emails the newspaper issue + card attachments.
    It does **not** touch `/news/`.
-2. Review the email. To approve, run **Publish Newsy issue**
-   (`.github/workflows/newsy-publish.yml`) with the issue date. It publishes the latest
-   issue, moves the previous one to the archive, copies the cards, updates `seen.json`,
-   and commits/pushes — GitHub Pages serves the update.
+2. **Publish Newsy issue** (`.github/workflows/newsy-publish.yml`) is dispatched with the
+   issue date. It publishes the issue, moves the previous one to the archive, copies the
+   cards, updates `seen.json`, and commits/pushes — GitHub Pages serves the update.
 
 ## Locked decisions
 
 - Newsy only for now; no Casey case section.
 - Weekly issue dated Sunday; dateline shows issue date and next Sunday.
 - Every story: image + credit, source link, what happened, **How you can use it**.
+- Tech is a main section: at least two tech stories every issue, featured right after the lead.
 - No fixed topic columns and no filler; the page grows/shrinks with the week.
 - LLM provider: **Gemini** (`GOOGLE_API_KEY`, rotated; stored in `newsy/.env` locally
   and as a GitHub Actions secret — never committed).
 - Low-token design: LLM only for triage and writing. Collection, enrichment,
   images, rendering, checks and scheduling use no model calls.
-- Draft-first: the Sunday job produces a draft for review before publishing to `/news/`.
+- Safe publishing: the Sunday job builds and emails the issue; `publish.py` updates `/news/`.
 - Outputs: responsive `index.html` for phones/desktop, plus `newsy.pdf` for print/email.
 - News section on the site: one-page newspaper per issue. Latest issue at `/news/`;
   previous issues move to `/news/archive/` automatically.
 - LinkedIn: TLDR-style story cards (image + bold headline with highlighted phrase + source)
   generated from each issue, plus the `linkedin_post` caption. Different look from the site.
-- Approval gate: the Sunday run emails the draft newsletter/preview; nothing is uploaded
-  to `/news/` or sent out until approved.
 
 ## Layout
 
@@ -182,10 +183,10 @@ newsy/
     triage.py             # M2: enriched -> triaged picks (Gemini Flash)
     write_issue.py        # M3: triaged -> issue JSON (Gemini)
     images.py             # M4: download/localise story images + credits
-    build_site.py         # M5: draft bundle (newspaper HTML + cards + preview)
+    build_site.py         # M5: issue bundle (newspaper HTML + cards + preview)
     cards.py              # M5: TLDR-style 1080x1080 social cards (Pillow)
-    send_draft.py         # M5: email draft + cards for approval
-    publish.py            # M5/M6: publish approved issue, archive old ones, update seen
+    send_draft.py         # M5: email the issue + cards
+    publish.py            # M5/M6: publish issue to /news/, archive old ones, update seen
   assets/fonts/           # Montserrat TTFs + OFL licence for cards
   templates/
     newspaper.html.j2     # site-themed newspaper template (Jinja)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Newsy - build_site.py (Milestone 5, no model calls).
 
-Builds a draft issue bundle from newsy/data/issues/YYYY-MM-DD.json:
+Builds an issue bundle from newsy/data/issues/YYYY-MM-DD.json:
 
     newsy/out/build/<issue-date>/
       news/index.html              # one-page newspaper, ready to preview/publish
@@ -10,7 +10,7 @@ Builds a draft issue bundle from newsy/data/issues/YYYY-MM-DD.json:
       issue.json                   # copy of the issue data
       preview.txt                  # quick text summary for email/CLI
 
-Nothing here touches the public /news/ site. publish.py does that after approval.
+Nothing here touches the public /news/ site. publish.py handles that.
 
 Usage:
     python3 newsy/src/build_site.py --date 2027-01-03

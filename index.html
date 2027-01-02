@@ -105,20 +105,16 @@ header>*{position:relative}
 .nr-cards.in i{opacity:1;transform:none}
 .nr-cards.in i:nth-child(2){transition-delay:.06s}.nr-cards.in i:nth-child(3){transition-delay:.12s}
 .nr-cards.in i:nth-child(4){transition-delay:.18s}.nr-cards.in i:nth-child(5){transition-delay:.24s}.nr-cards.in i:nth-child(6){transition-delay:.3s}
-.nr-wait{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;color:#b6f05a;border:1px solid rgba(182,240,90,.45);background:rgba(182,240,90,.06);border-radius:999px;padding:5px 10px;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
-.nr-wait.on{opacity:1;transform:none;animation:waitPulse 1.4s ease-in-out infinite}
-@keyframes waitPulse{50%{background:rgba(182,240,90,.15);border-color:#b6f05a}}
 .nr-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin-top:14px}
 .nr-actions{display:flex;flex-wrap:wrap;gap:8px}
 .nr-btn{font:600 13px/1.1 Montserrat,Arial,sans-serif;color:#f4f3ef;background:none;border:2px solid #4a4a52;border-radius:8px;padding:11px 15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:42px;transition:border-color .2s,background .2s,color .2s,transform .2s,opacity .2s}
 .nr-btn:hover{border-color:#f4f3ef;transform:translateY(-1px)}
 .nr-btn.primary{background:#b6f05a;border-color:#b6f05a;color:#0d0d0f}
 .nr-btn.primary:hover{background:#fff;border-color:#fff}
-.nr-btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
-.nr-btn.primary.ready{animation:readyGlow 1.3s ease-in-out infinite}
-@keyframes readyGlow{50%{box-shadow:0 0 0 7px rgba(182,240,90,.16),0 0 30px rgba(182,240,90,.45)}}
 .nr-btn.ghost{border-color:#2c2c31;color:#d8d6d0}
-.nr-note{font-size:12px;color:#9a9893;max-width:46ch;line-height:1.55;margin:0}
+.nr-next{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b6f05a;border:1px solid rgba(182,240,90,.4);background:rgba(182,240,90,.06);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.nr-note{font-size:12px;color:#9a9893;max-width:52ch;line-height:1.55;margin:0}
+.nr-note b{color:#d8d6d0;font-weight:600}
 @media(max-width:960px){
   .nr-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .nr-out{grid-column:1/-1}
@@ -138,11 +134,11 @@ header>*{position:relative}
 <nav aria-label="Main"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#us"/></svg>The Unstuck Street</a><div class="links"><a href="#work">Work</a><a href="#cases">Cases</a><a href="#newsy">Newsy</a><a href="news/index.html">News</a></div></nav>
 <p class="hero-kicker"><span class="live-dot"></span> Agent 01 · Newsy is live</p>
 <h1>Find the bottleneck. Fix it.</h1>
-<p class="lead">Every business has work that gets stuck. The Unstuck Street finds where, then builds the fix with automation, data and AI. Agent 01, <strong>Newsy</strong>, is live: every Sunday it turns a messy week of news into a paper, six cards and a draft. Watch its newsroom run below — the only step that waits is your approval.</p>
+<p class="lead">Every business has work that gets stuck. The Unstuck Street finds where, then builds the fix with automation, data and AI. Agent 01, <strong>Newsy</strong>, is live: every Sunday it reads the week's news, picks the stories that matter — tech included — and publishes a fresh paper and six cards to this site. Watch its newsroom run below.</p>
 
 <div class="newsroom" id="newsroom" aria-label="Animated Newsy newsroom demo">
   <div class="nr-bar">
-    <div class="nr-title"><span class="live-dot"></span> Newsy · Sunday run <span class="nr-issue">Issue 001 · Sunday 3 January 2027</span></div>
+    <div class="nr-title"><span class="live-dot"></span> Newsy · Sunday run <span class="nr-issue">Issue 001 · Sunday 3 January 2027</span> <span class="nr-next">Next issue · Sunday 10 Jan</span></div>
     <div class="nr-clock" id="nrClock">T+00:00</div>
   </div>
   <div class="nr-grid">
@@ -166,7 +162,7 @@ header>*{position:relative}
       <div class="nr-status" id="nrStatus" aria-live="polite">Starting Sunday run…</div>
       <div class="nr-meter" aria-hidden="true"><span id="nrMeter"></span></div>
       <div class="nr-stages" id="nrStages">
-        <span>Collect</span><span>Read</span><span>Triage</span><span>Write</span><span>Design</span><span>Approve</span><span>Publish</span>
+        <span>Collect</span><span>Read</span><span>Triage</span><span>Write</span><span>Design</span><span>Publish</span>
       </div>
     </div>
 
@@ -177,7 +173,7 @@ header>*{position:relative}
         <div class="np-head">
           <span class="np-photo"><img src="news/assets/2027-01-03/07123b4f6db2.jpg" alt="" loading="lazy"></span>
           <div class="np-headtxt">
-            <b>Energy bills jump by 26% as Ofgem price cap takes effect</b>
+            <b>Energy price cap jumps by 26% for millions</b>
             <i></i><i></i><i></i>
           </div>
         </div>
@@ -195,18 +191,16 @@ header>*{position:relative}
         <i style="background-image:url('news/assets/2027-01-03/eb711d650e7c.jpg')"></i>
         <i style="background-image:url('news/assets/2027-01-03/06315aacef0e.jpg')"></i>
         <i style="background-image:url('news/assets/2027-01-03/5a46041a1837.jpg')"></i>
-        <i style="background-image:url('news/assets/2027-01-03/06a67a88dca9.jpg')"></i>
+        <i style="background-image:url('news/assets/2027-01-03/8da341c0a081.jpg')"></i>
       </div>
-      <div class="nr-wait" id="nrWait">Waiting for your approval</div>
     </div>
   </div>
   <div class="nr-foot">
     <div class="nr-actions">
-      <button type="button" class="nr-btn primary" id="nrApprove" disabled>Approve &amp; publish →</button>
+      <a class="nr-btn primary" href="news/index.html">Read latest issue →</a>
       <button type="button" class="nr-btn" id="nrReplay">↻ Run again</button>
-      <a class="nr-btn ghost" href="news/index.html">Read latest issue</a>
     </div>
-    <p class="nr-note" id="nrNote">The one bottleneck is deliberate: nothing publishes until you approve.</p>
+    <p class="nr-note" id="nrNote"><b>Every Sunday:</b> Newsy collects the week, picks six stories — at least two tech — and publishes the paper and cards to /news/. Next issue Sunday 10 January.</p>
   </div>
 </div>
 </header>
@@ -231,8 +225,8 @@ header>*{position:relative}
 ol{list-style:none;margin:0;padding:0;display:grid;align-content:space-between}li{padding:16px 0;border-bottom:1px solid var(--l)}li:first-child{padding-top:0}li:last-child{border:0;padding-bottom:0}li p{color:var(--g)}
 @media(max-width:700px){.case{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="cases"><h2>A new case every two weeks</h2><p class="lead">One real bottleneck at a time, worked through in the open.</p>
-<div class="case"><div class="plate"><b>001</b><div><h3>The first case is on its way</h3><p>It will be published here in full.</p></div></div>
+<section id="cases"><h2>A new case every two weeks</h2><p class="lead">One real bottleneck at a time, worked through in the open. Case 001 lands Sunday 10 January 2027.</p>
+<div class="case"><div class="plate"><b>001</b><div><h3>Case 001 lands Sunday 10 January</h3><p>Published here in full, same Sunday as the next issue and the agent reveal.</p></div></div>
 <ol><li><h3>Find</h3><p>Start from a real problem, with the source linked.</p></li><li><h3>Measure</h3><p>Map the process and work out what the delay costs.</p></li><li><h3>Fix</h3><p>Build the simplest thing that works. Sometimes that isn’t AI.</p></li><li><h3>Show</h3><p>Share the code, a dashboard and the result. Estimates are always marked as estimates.</p></li></ol></div></section>
 <style>
 /* ---------- Newsy section ---------- */
@@ -357,10 +351,10 @@ footer{padding-block:32px;background:var(--p);font-size:15px}footer div{display:
     <div class="caps" role="list" aria-label="What Newsy can do">
       <div class="cap" role="listitem"><span>01 · COLLECT</span><b>Scans the feeds</b><small>Reads BBC, The Guardian and TechCrunch RSS every week, cleans and de-duplicates the lot.</small></div>
       <div class="cap" role="listitem"><span>02 · READ</span><b>Reads the full story</b><small>Fetches each article and pulls out the actual facts, not just the headline.</small></div>
-      <div class="cap" role="listitem"><span>03 · TRIAGE</span><b>Picks what matters</b><small>Keeps the stories that change how you work, one story per event, no filler.</small></div>
+      <div class="cap" role="listitem"><span>03 · TRIAGE</span><b>Picks what matters</b><small>Keeps the stories that change how you work — at least two tech stories every issue, one per event, no filler.</small></div>
       <div class="cap" role="listitem"><span>04 · WRITE</span><b>Writes the paper</b><small>Plain headlines, what happened, and “How you can use it” for every story.</small></div>
       <div class="cap" role="listitem"><span>05 · DESIGN</span><b>Makes the cards</b><small>Turns each story into a TLDR-style LinkedIn card plus a ready-to-post caption.</small></div>
-      <div class="cap" role="listitem"><span>06 · APPROVE</span><b>Waits for your yes</b><small>Emails you the draft; nothing goes live on the site until you approve it.</small></div>
+      <div class="cap" role="listitem"><span>06 · PUBLISH</span><b>Ships the issue</b><small>Puts the finished paper and cards live at /news/ every Sunday and archives the last issue.</small></div>
     </div>
     <div class="voice" id="voice">
       <button type="button" class="voice-btn" id="voiceBtn" aria-label="Play Newsy's voice note" aria-pressed="false">
@@ -380,20 +374,20 @@ footer{padding-block:32px;background:var(--p);font-size:15px}footer div{display:
   </div>
 </div>
 <div class="flow reveal" style="--d:220ms">
-  <div class="flow-head"><span>How I work</span><span>Every Sunday · 08:00 UTC</span></div>
-  <div class="flow-track" aria-label="Newsy pipeline: collect, enrich, triage, write, cards, email for approval, publish">
+  <div class="flow-head"><span>How I work</span><span>Every Sunday · next issue 10 January</span></div>
+  <div class="flow-track" aria-label="Newsy pipeline: collect, enrich, triage, write, images, cards, publish">
     <span class="flow-dot" aria-hidden="true"></span>
     <div class="flow-node" style="--n:0">Collect<small>collect.py</small></div>
     <div class="flow-node" style="--n:1">Enrich<small>enrich.py</small></div>
     <div class="flow-node" style="--n:2">Triage<small>triage.py</small></div>
     <div class="flow-node" style="--n:3">Write<small>write_issue.py</small></div>
-    <div class="flow-node" style="--n:4">Cards<small>cards.py</small></div>
-    <div class="flow-node" style="--n:5">Draft email<small>send_draft.py</small></div>
+    <div class="flow-node" style="--n:4">Images<small>images.py</small></div>
+    <div class="flow-node" style="--n:5">Cards<small>cards.py</small></div>
     <div class="flow-node" style="--n:6">Publish<small>publish.py</small></div>
   </div>
 </div>
 <div class="crew reveal" id="crew" style="--d:120ms">
-  <div class="crew-head"><h3>The crew</h3><span>1 revealed · 2 under wraps</span></div>
+  <div class="crew-head"><h3>The crew</h3><span>1 revealed · 2 revealed Sunday 10 January</span></div>
   <div class="crew-grid">
     <article class="agent-card live">
       <span class="status">Live now</span>
@@ -402,15 +396,15 @@ footer{padding-block:32px;background:var(--p);font-size:15px}footer div{display:
       <p class="role">Reporter · Agent 01</p>
       <p class="quote">“The week, made useful.”</p>
     </article>
-    <article class="agent-card locked" aria-label="Agent 02, to be revealed soon">
-      <span class="status">Revealing soon</span>
+    <article class="agent-card locked" aria-label="Agent 02, revealed Sunday 10 January">
+      <span class="status">Revealed Sunday 10 Jan</span>
       <div class="mystery" aria-hidden="true"><img src="assets/agent-02.svg" alt="" width="64" height="64"></div>
       <h4>Agent 02</h4>
       <p class="role">Name under embargo</p>
       <p class="quote">“Something is being printed…”</p>
     </article>
-    <article class="agent-card locked" aria-label="Agent 03, to be revealed soon">
-      <span class="status">Revealing soon</span>
+    <article class="agent-card locked" aria-label="Agent 03, revealed Sunday 10 January">
+      <span class="status">Revealed Sunday 10 Jan</span>
       <div class="mystery" aria-hidden="true"><img src="assets/agent-03.svg" alt="" width="64" height="64"></div>
       <h4>Agent 03</h4>
       <p class="role">Identity unknown</p>
@@ -420,14 +414,14 @@ footer{padding-block:32px;background:var(--p);font-size:15px}footer div{display:
 </div>
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <div class="ticker-half"><span>The week, made useful</span><span>✦</span><span><b>Issue 001</b> out now</span><span>✦</span><span>Newsy is live</span><span>✦</span><span>Two more agents on the way</span><span>✦</span><span>Feeds · Read · Pick · Write · Cards · Approve</span><span>✦</span></div>
-    <div class="ticker-half"><span>The week, made useful</span><span>✦</span><span><b>Issue 001</b> out now</span><span>✦</span><span>Newsy is live</span><span>✦</span><span>Two more agents on the way</span><span>✦</span><span>Feeds · Read · Pick · Write · Cards · Approve</span><span>✦</span></div>
+    <div class="ticker-half"><span>The week, made useful</span><span>✦</span><span><b>Issue 001</b> out now</span><span>✦</span><span>Newsy is live</span><span>✦</span><span>Tech news every issue</span><span>✦</span><span>Next issue · Case 001 · two agents: Sunday 10 January</span><span>✦</span><span>Feeds · Read · Pick · Write · Cards · Publish</span><span>✦</span></div>
+    <div class="ticker-half"><span>The week, made useful</span><span>✦</span><span><b>Issue 001</b> out now</span><span>✦</span><span>Newsy is live</span><span>✦</span><span>Tech news every issue</span><span>✦</span><span>Next issue · Case 001 · two agents: Sunday 10 January</span><span>✦</span><span>Feeds · Read · Pick · Write · Cards · Publish</span><span>✦</span></div>
   </div>
 </div>
 </section>
 <footer><div><strong>The Unstuck Street</strong><span>An independent project. Find the bottleneck. Fix it.</span></div></footer>
 <script>
-// Newsy newsroom hero demo: feeds -> Newsy -> paper + cards -> approve -> publish.
+// Newsy newsroom hero demo: feeds -> Newsy -> paper + cards -> publish.
 (() => {
   const $ = id => document.getElementById(id);
   const root = $('newsroom');
@@ -435,16 +429,16 @@ footer{padding-block:32px;background:var(--p);font-size:15px}footer div{display:
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stages = [...$('nrStages').children];
   const statusEl = $('nrStatus'), meter = $('nrMeter'), countEl = $('nrCount'), countLabel = $('nrCountLabel');
-  const paper = $('nrPaper'), cards = $('nrCards'), waitEl = $('nrWait');
-  const approveBtn = $('nrApprove'), replayBtn = $('nrReplay'), note = $('nrNote'), clock = $('nrClock');
+  const paper = $('nrPaper'), cards = $('nrCards');
+  const replayBtn = $('nrReplay'), clock = $('nrClock');
 
   const SLIPS = [
-    ['BBC News', 'Energy bills jump by 26% as Ofgem price cap takes effect'],
-    ['The Guardian', 'New rules aim to make ending subscriptions simpler'],
-    ['TechCrunch', 'Secondhand electronics sales surge as component prices soar'],
-    ['BBC News', 'Trump raises US auto tariffs on Canadian vehicles to 35%'],
+    ['BBC News', 'Energy price cap jumps by 26% for millions on variable tariffs'],
+    ['BBC News', 'New rules make cancelling unwanted subscriptions simpler'],
+    ['BBC News', 'US raises tariffs on Canadian vehicles and auto parts to 35%'],
     ['The Guardian', 'Pimlico Plumbers used workaround to avoid worker rights'],
-    ['TechCrunch', 'BT to make calls from all 10,000 public phone boxes free'],
+    ['The Guardian', 'Secondhand electronics sales boom as prices rise'],
+    ['BBC News', 'Google says cutting-edge AI code stolen in hack'],
   ];
   const slips = SLIPS.map(([src, title]) =>
     `<div class="slip"><span class="slip-src"><i></i>${src}</span><b>${title}</b></div>`).join('');
@@ -452,23 +446,21 @@ footer{padding-block:32px;background:var(--p);font-size:15px}footer div{display:
     `<div class="stream-half">${slips}</div><div class="stream-half" aria-hidden="true">${slips}</div>`;
 
   const STEPS = [
-    { k: 'collect', ms: 2000, meter: 14, status: 'Scanning BBC, The Guardian and TechCrunch — collecting the week’s stories.' },
-    { k: 'read', ms: 2400, meter: 30, status: 'Reading 78 full articles and pulling the facts behind the headlines.' },
-    { k: 'triage', ms: 2500, meter: 46, status: 'One Gemini call: 6 stories picked — one per event, no filler.' },
-    { k: 'write', ms: 2600, meter: 62, status: 'Writing the paper: lead, five stories, and “How you can use it” for each.' },
-    { k: 'design', ms: 2400, meter: 78, status: 'Designing 6 LinkedIn cards, the carousel PDF and the post caption.' },
-    { k: 'approve', ms: 0, meter: 90, status: 'Draft emailed to you. Nothing publishes until you say yes.' },
-    { k: 'publish', ms: 3200, meter: 100, status: 'Approved. Published to /news/ — latest issue live, previous one archived.' },
+    { k: 'collect', ms: 2000, meter: 17, status: 'Scanning BBC, The Guardian and TechCrunch — collecting the week’s stories.' },
+    { k: 'read', ms: 2400, meter: 34, status: 'Reading 78 full articles and pulling the facts behind the headlines.' },
+    { k: 'triage', ms: 2500, meter: 50, status: 'One Gemini call: 6 stories picked — at least 2 tech, one per event, no filler.' },
+    { k: 'write', ms: 2600, meter: 66, status: 'Writing the paper: lead, five stories, tech featured, and “How you can use it” for each.' },
+    { k: 'design', ms: 2400, meter: 82, status: 'Designing 6 LinkedIn cards, the carousel PDF and the post caption.' },
+    { k: 'publish', ms: 3400, meter: 100, status: 'Published to /news/ — latest issue live, previous one archived.' },
   ];
   const PUBLISH = STEPS.findIndex(s => s.k === 'publish');
 
-  let timers = [], waitTimer = null, clockTimer = null, countRaf = 0, runId = 0;
+  let timers = [], clockTimer = null, countRaf = 0, runId = 0;
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
   function clearTimers() {
     timers.forEach(clearTimeout);
     timers = [];
-    if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; }
     if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
     cancelAnimationFrame(countRaf);
   }
@@ -515,20 +507,7 @@ footer{padding-block:32px;background:var(--p);font-size:15px}footer div{display:
     }
     if (s.k === 'write') paper.classList.add('built');
     if (s.k === 'design') cards.classList.add('in');
-    if (s.k === 'approve') {
-      waitEl.classList.add('on');
-      approveBtn.disabled = false;
-      approveBtn.classList.add('ready');
-      approveBtn.textContent = 'Approve & publish →';
-    }
-    if (s.k === 'publish') {
-      waitEl.classList.remove('on');
-      paper.classList.add('published');
-      approveBtn.disabled = true;
-      approveBtn.classList.remove('ready');
-      approveBtn.textContent = 'Approved ✓';
-      note.textContent = 'Published to /news/ · latest issue live, previous issue archived.';
-    }
+    if (s.k === 'publish') paper.classList.add('published');
     setStatus(s.status);
   }
 
@@ -539,14 +518,9 @@ footer{padding-block:32px;background:var(--p);font-size:15px}footer div{display:
     stages.forEach(el => el.classList.remove('on', 'done'));
     paper.classList.remove('built', 'published');
     cards.classList.remove('in');
-    waitEl.classList.remove('on');
-    approveBtn.disabled = true;
-    approveBtn.classList.remove('ready');
-    approveBtn.textContent = 'Approve & publish →';
     meter.style.width = '0%';
     countEl.textContent = '0';
     countLabel.textContent = 'stories collected';
-    note.textContent = 'The one bottleneck is deliberate: nothing publishes until you approve.';
     statusEl.textContent = 'Starting Sunday run…';
 
     const t0 = Date.now();
@@ -563,24 +537,13 @@ footer{padding-block:32px;background:var(--p);font-size:15px}footer div{display:
     if (id !== runId) return;
     setStage(i);
     const s = STEPS[i];
-    if (s.k === 'approve') {
-      waitTimer = setTimeout(() => approve(id), 5200);
-      return;
-    }
     if (i === PUBLISH) {
-      if (!reduce) later(() => start(), s.ms + 3400);
+      if (!reduce) later(() => start(), s.ms + 3600);
       return;
     }
     later(() => play(i + 1, id), s.ms);
   }
 
-  function approve(id) {
-    if (id !== runId || root.dataset.stage !== 'approve') return;
-    if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; }
-    play(PUBLISH, id);
-  }
-
-  approveBtn.addEventListener('click', () => approve(runId));
   replayBtn.addEventListener('click', () => start());
   start();
 })();

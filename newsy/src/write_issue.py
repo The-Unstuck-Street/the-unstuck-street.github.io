@@ -90,6 +90,8 @@ SYSTEM_PROMPT = (
     "- linkedin_post: 90-160 words of plain text (no markdown bold), a strong first line, 3-6 short "
     "bullet points (use '- ') covering the stories, one closing question or call to action, then 3-5 hashtags. "
     "No URLs and no 'link in comments' placeholder.\n"
+    "The issue always includes at least two technology stories; keep them in the given order "
+    "and mention them in the LinkedIn post and try_this_week where natural.\n"
     "Return only JSON matching the schema, with stories in the SAME order as given (lead first)."
 )
 

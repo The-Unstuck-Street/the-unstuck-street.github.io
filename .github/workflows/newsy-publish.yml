@@ -1,14 +1,13 @@
 name: Publish Newsy issue
 
-# Manual approval gate: run this only after you have reviewed the draft email.
-# It publishes that issue as /news/index.html, moves the previous latest issue
+# Publishes an issue as /news/index.html, moves the previous latest issue
 # into /news/archive/, and marks the stories as seen.
 
 on:
   workflow_dispatch:
     inputs:
       date:
-        description: "Issue date to publish (YYYY-MM-DD, from the draft email)"
+        description: "Issue date to publish (YYYY-MM-DD)"
         required: true
         type: string
 

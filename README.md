@@ -3,13 +3,15 @@
 **The Unstuck Street** finds where work gets stuck in businesses and builds the fix with
 automation, data and AI. **Newsy** is its first agent: a weekly news reporter that reads
 the week so you don't have to, writes a one-page newspaper, designs a set of LinkedIn
-cards, and emails you the draft for approval before anything goes live.
+cards, and publishes a fresh issue to the site every Sunday. Tech is a main section —
+every issue carries at least two tech stories.
 
 - **Live site:** [the-unstuck-street.github.io](https://the-unstuck-street.github.io/)
 - **Latest issue:** [`/news/`](https://the-unstuck-street.github.io/news/)
 - **Archive:** [`/news/archive/`](https://the-unstuck-street.github.io/news/archive/)
 
-> Two more agents are on the way. They are still classified — see **The crew** below.
+> **Next drop: Sunday 10 January 2027** — the next Newsy issue, Case 001, and the reveal of
+> two more agents, all on the same day. They are still classified — see **The crew** below.
 
 ---
 
@@ -17,9 +19,9 @@ cards, and emails you the draft for approval before anything goes live.
 
 | Agent | Status | Role |
 | --- | --- | --- |
-| **Newsy** — Agent 01 | **Live** | Reporter. Scans feeds, picks the six stories that matter, writes the paper, draws the cards, waits for your nod. |
-| **Agent 02** | *Revealing soon* | Classified. |
-| **Agent 03** | *Revealing soon* | Classified. |
+| **Newsy** — Agent 01 | **Live** | Reporter. Scans feeds, picks the six stories that matter (at least two tech), writes the paper, draws the cards, publishes the issue. |
+| **Agent 02** | *Revealed Sunday 10 Jan* | Classified. |
+| **Agent 03** | *Revealed Sunday 10 Jan* | Classified. |
 
 Newsy introduces itself on the site with a short voice note, and the two unrevealed
 teammates sit alongside it as locked cards.
@@ -33,19 +35,18 @@ teammates sit alongside it as locked cards.
 2. **Enrich** — downloads each article page and extracts the body text and image
    metadata (no model calls).
 3. **Triage** — one Gemini call picks a lead story plus up to five more, keeping only
-   stories that actually change how you work. No filler, no topic columns.
+   stories that actually change how you work. Tech is a main section: every issue is
+   guaranteed at least two tech stories, featured right after the lead. No filler.
 4. **Write** — one Gemini call writes the issue: plain headline, what happened,
    **How you can use it**, a "Try this week" list, card copy and the LinkedIn caption.
 5. **Images + credits** — localises each story's image (JPEG, max 1600px) with a
    visible publisher credit and link to the source article.
 6. **Build** — renders the one-page newspaper HTML and six 1080×1080 TLDR-style
-   LinkedIn cards (plus a carousel PDF and post caption) into a draft bundle.
-7. **Email for approval** — sends **you** the full newspaper inline with the cards
-   attached. Nothing on the site changes yet.
-8. **Publish (manual gate)** — only after you approve, the issue becomes
-   `/news/index.html`; the previous latest issue moves to `/news/archive/<date>.html`;
-   cards are published under `/news/cards/<date>/`; `seen.json` is updated so those
-   stories are never reused; duplicate local card files are deleted.
+   LinkedIn cards (plus a carousel PDF and post caption) into an issue bundle.
+7. **Publish** — puts the new issue live at `/news/index.html`; the previous latest
+   issue moves to `/news/archive/<date>.html`; cards are published under
+   `/news/cards/<date>/`; `seen.json` is updated so those stories are never reused;
+   duplicate local card files are deleted.
 
 ---
 
@@ -61,8 +62,8 @@ flowchart LR
     T --> W[write_issue.py<br/>1 Gemini call]
     W --> I[images.py<br/>photos + credits]
     I --> B[build_site.py + cards.py<br/>newspaper HTML + cards]
-    B --> D[send_draft.py<br/>approval email to you]
-    D -->|you approve| P[publish.py]
+    B --> D[send_draft.py<br/>issue email]
+    D --> P[publish.py]
     P --> S[/news/ latest + archive + cards/]
     P --> N[seen.json + published.json]
     B -.-> J[issue JSON + images<br/>committed to repo]
@@ -72,8 +73,10 @@ flowchart LR
 
 - **Low token use** — exactly two Gemini calls per issue (triage + write); everything
   else is deterministic Python. Model choice lives in `newsy/config.yaml`.
-- **Draft first** — the weekly job can never touch `/news/`. Publishing is a separate,
-  manual GitHub Actions workflow.
+- **Tech is a main section** — `triage.py` prompts for tech on every run and enforces
+  `min_tech_stories: 2` even if the model returns fewer.
+- **Safe publishing** — the weekly job builds the bundle; only `publish.py` updates
+  `/news/` and archives the previous issue.
 - **No secrets in the repo** — API keys and SMTP credentials live in `newsy/.env`
   locally (gitignored) and in GitHub Actions secrets remotely.
 - **One source of truth** — each issue is a JSON file in `newsy/data/issues/`; the
@@ -97,15 +100,15 @@ newsy/
     write_issue.py            Writes issue JSON (1 Gemini call)
     images.py                 Downloads/localises images + credits
     cards.py                  Renders 1080×1080 LinkedIn cards (Pillow)
-    build_site.py             Draft newspaper HTML + cards + preview
-    send_draft.py             Emails the draft for approval
-    publish.py                Publishes approved issue, archives previous, updates seen
+    build_site.py             Builds newspaper HTML + cards + preview bundle
+    send_draft.py             Builds/sends the issue email with cards attached
+    publish.py                Publishes issue, archives previous, updates seen
   templates/                  Jinja templates for newspaper + archive
   assets/fonts/               Montserrat + OFL licence (for cards)
   data/                       Issues, images, seen/published manifests, pool
 .github/workflows/
-  newsy-weekly.yml            Sunday 08:00 UTC: build draft + email you
-  newsy-publish.yml           Manual approval: publish a chosen issue date
+  newsy-weekly.yml            Sunday 08:00 UTC: collect → build → email the issue
+  newsy-publish.yml           Publish a chosen issue date to /news/
 ```
 
 Detailed pipeline notes and commands live in [`newsy/README.md`](newsy/README.md).
@@ -116,8 +119,8 @@ Detailed pipeline notes and commands live in [`newsy/README.md`](newsy/README.md
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| **Newsy weekly draft** | Sunday 08:00 UTC (or manual) | collect → enrich → triage → write → images → build → commit draft data → email you the draft + cards. Never touches `/news/`. |
-| **Publish Newsy issue** | Manual (`workflow_dispatch`, takes the issue date) | publishes the approved issue to `/news/`, archives the previous one, updates `seen.json`, commits and pushes. |
+| **Newsy weekly** | Sunday 08:00 UTC (or manual) | collect → enrich → triage → write → images → build → commit issue data → email the issue + cards. Never touches `/news/`. |
+| **Publish Newsy issue** | Manual (`workflow_dispatch`, takes the issue date) | publishes the issue to `/news/`, archives the previous one, updates `seen.json`, commits and pushes. |
 
 Required repository secrets: `GOOGLE_API_KEY`, `SMTP_HOST`, `SMTP_PORT`,
 `SMTP_USER`, `SMTP_PASS`, `EMAIL_TO`, `EMAIL_FROM`.
@@ -138,9 +141,9 @@ python3 -m venv .venv
 .venv/bin/python newsy/src/images.py
 .venv/bin/python newsy/src/build_site.py
 .venv/bin/python newsy/src/send_draft.py --dry-run
-.venv/bin/python newsy/src/send_draft.py          # sends the approval email
+.venv/bin/python newsy/src/send_draft.py          # emails the issue copy
 
-# Publish only after approval
+# Publish the issue to /news/
 .venv/bin/python newsy/src/publish.py --date 2027-01-03
 ```
 

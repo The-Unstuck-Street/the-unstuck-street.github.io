@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Newsy - send_draft.py (Milestone 5/6, no model calls).
 
-Emails the built draft issue to the reviewer (YOU) for approval. Nothing is
-published to /news/ by this script — publish.py only runs after you approve.
+Emails the built issue to the owner. Nothing is published to /news/ by this
+script — publish.py handles that.
 
 The email contains:
   - the full one-page newspaper as the HTML body (images embedded inline)
@@ -80,15 +80,15 @@ def build_email(issue: dict, build_dir: Path, to_addr: str, from_addr: str) -> E
     preview_text = preview_path.read_text(encoding="utf-8") if preview_path.exists() else ""
 
     msg = EmailMessage()
-    msg["Subject"] = f"Newsy draft for approval — Issue {issue_no:03d} — {long_date(issue_date)}"
+    msg["Subject"] = f"Newsy — Issue {issue_no:03d} — {long_date(issue_date)}"
     msg["From"] = from_addr
     msg["To"] = to_addr
     msg["Date"] = formatdate(localtime=True)
     msg["Message-ID"] = make_msgid(domain="newsy.local")
     msg.set_content(
-        "Newsy draft for approval — Issue {n:03d} — {date}\n\n"
-        "Review the HTML version of this email for the full newspaper preview.\n"
-        "Approve by running the Publish Newsy issue workflow: {url}\n\n"
+        "Newsy — Issue {n:03d} — {date}\n\n"
+        "Open the HTML version of this email for the full newspaper.\n"
+        "Publish with the Publish Newsy issue workflow: {url}\n\n"
         "---\n\n{preview}\n".format(
             n=issue_no, date=long_date(issue_date),
             url=publish_url(github_repo()) or "(GitHub Actions → Publish Newsy issue)",
@@ -114,9 +114,8 @@ def build_email(issue: dict, build_dir: Path, to_addr: str, from_addr: str) -> E
     banner = (
         f'<div style="background:#0d0d0f;color:#fff;font:600 13px/1.5 Montserrat,Arial,sans-serif;'
         f'padding:14px 20px;text-align:center;letter-spacing:.04em;">'
-        f'DRAFT FOR APPROVAL — Issue {issue_no:03d} · {long_date(issue_date)} — '
-        f'not yet published'
-        + (f' · <a href="{publish_url(github_repo())}" style="color:#b6f05a;">Approve &amp; publish →</a>'
+        f'NEWSY — Issue {issue_no:03d} · {long_date(issue_date)}'
+        + (f' · <a href="{publish_url(github_repo())}" style="color:#b6f05a;">Publish issue →</a>'
            if github_repo() else '')
         + '</div>'
     )
@@ -144,7 +143,7 @@ def build_email(issue: dict, build_dir: Path, to_addr: str, from_addr: str) -> E
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Newsy: email the draft issue for approval.")
+    parser = argparse.ArgumentParser(description="Newsy: email the issue.")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--date", default=None, help="issue date YYYY-MM-DD (default: today or newest)")
     parser.add_argument("--issue", type=Path, default=None)

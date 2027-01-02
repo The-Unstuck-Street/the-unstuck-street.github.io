@@ -2,10 +2,10 @@
   "issue_date": "2027-01-03",
   "issue_number": 1,
   "next_issue_date": "2027-01-10",
-  "generated_at": "2027-01-02T00:19:51+00:00",
+  "generated_at": "2027-01-02T01:12:16+00:00",
   "model": "gemini-3.5-flash-lite",
   "source_triaged": "newsy/data/triaged/2027-01-01.json",
-  "editor_note": "This week's edition leads with the painful 26% surge in UK energy bills driven by geopolitical conflict, alongside practical updates on new subscription cancellation rules, escalating auto tariffs, and employment rights enforcement.",
+  "editor_note": "This week's edition leads with the 26% energy price cap rise, plus practical updates on subscription cancellations, auto tariffs, worker status, and two tech stories: the secondhand electronics boom and the Google AI code hack.",
   "story_count": 6,
   "lead": {
     "id": "07123b4f6db2",
@@ -15,14 +15,14 @@
     "url": "https://bbc.co.uk/news/articles/cmlyy8yv9z7yo",
     "original_title": "Energy bills rise for millions as price cap jumps by 26%",
     "published": "2027-01-01T10:43:50+00:00",
-    "headline": "Energy bills jump by 26% as Ofgem price cap takes effect",
+    "headline": "Energy price cap jumps by 26% for millions",
     "summary": [
-      "Higher energy bills have kicked in for millions of households across England, Scotland and Wales after regulator Ofgem's new price cap pushed up domestic energy costs by 26%. The rise is driven by wholesale gas prices caused primarily by the impact of the Iran war.",
-      "Charities warn that debt and illness could rise as cold weather continues. Clients contacting National Debtline who are behind on energy bills currently owe an average of £2,505, according to the charity. Government £100 payments will start for over 20 million households from Monday."
+      "Higher energy bills have kicked in for millions of households with charities warning that many will struggle to pay despite extra government support. Regulator Ofgem's new price cap has taken effect, pushing up domestic energy costs by 26% for those on variable tariffs in England, Scotland and Wales.",
+      "The rising costs reflect the higher price of wholesale gas caused by the impact of the Iran war. A household using a typical amount of energy and paying by direct debit would see their annual bill rise from £1,723 to £2,166 if the increase is sustained for a year, according to Ofgem."
     ],
-    "how_to_use": "Review your current variable energy tariff and check whether switching or fixing makes financial sense for your household usage.",
-    "card_headline": "Energy bills jump by 26% as Ofgem price cap takes effect for millions",
-    "card_highlight": "jump by 26%",
+    "how_to_use": "Check your current tariff and heating usage now, and contact your supplier to discuss payment options if you are worried about debt.",
+    "card_headline": "Energy price cap jumps by 26% for millions on variable tariffs",
+    "card_highlight": "",
     "topic": "Energy Price Cap Rise",
     "why_it_matters": "Regulator Ofgem's new price cap has taken effect, pushing up the cost of domestic energy by 26% for millions of households on variable tariffs, directly…",
     "usefulness": 5,
@@ -47,12 +47,12 @@
       "url": "https://bbc.co.uk/news/articles/cq62p151y2exo",
       "original_title": "It's now easier to end a subscription - here's how to do it",
       "published": "2027-01-01T08:59:50+00:00",
-      "headline": "New rules aim to make ending subscriptions simpler",
+      "headline": "New rules make subscription cancellations simpler",
       "summary": [
-        "New government rules coming into force this week aim to make cancelling subscriptions as simple as joining them. Officials estimate that consumers spend £2.1bn a year on unwanted subscriptions, and the changes could save people an average of £19 a month."
+        "New rules coming into force this week aim to make cancelling subscriptions as easy as joining them, potentially saving consumers an average of £19 a month on unwanted services, according to government estimates."
       ],
-      "how_to_use": "Check your bank statements today, list every active subscription, and cancel any services you no longer use.",
-      "card_headline": "New rules aim to make ending subscriptions simpler and save £19 a month",
+      "how_to_use": "Review your active digital subscriptions today and use the new online cancellation rights to quit any services you no longer use.",
+      "card_headline": "New rules make cancelling unwanted subscriptions easier to save £19 a month",
       "card_highlight": "save £19 a month",
       "topic": "Easier Subscription Cancellations",
       "why_it_matters": "New rules coming into force this week aim to make cancelling subscriptions as easy as joining them, potentially saving consumers an average of £19 a month on…",
@@ -77,13 +77,13 @@
       "url": "https://bbc.co.uk/news/articles/cxr556j571y1o",
       "original_title": "Trump raises US auto tariffs on Canada in trade war escalation",
       "published": "2027-01-01T04:10:27+00:00",
-      "headline": "Trump raises US auto tariffs on Canadian vehicles to 35%",
+      "headline": "US raises auto tariffs on Canada to 35%",
       "summary": [
-        "President Donald Trump has signed a proclamation hiking US tariffs on Canadian passenger vehicles and core auto parts from 25% to 35%. The move escalates trade tensions and threatens supply chain disruptions across the North American motor industry."
+        "President Donald Trump has signed a proclamation hiking US tariffs on Canadian vehicles and core auto parts from 25% to 35%. Canadian Prime Minister Mark Carney called the levies entirely unjustified and warned they would harm the integrated North American automotive industry."
       ],
-      "how_to_use": "Monitor your automotive supply chain costs and assess your exposure to North American manufacturing components.",
-      "card_headline": "Trump raises US auto tariffs on Canadian vehicles to 35%",
-      "card_highlight": "to 35%",
+      "how_to_use": "If your supply chain relies on North American vehicle parts, review your inventory costs and prepare for potential price volatility.",
+      "card_headline": "US raises tariffs on Canadian vehicles and auto parts to 35%",
+      "card_highlight": "35%",
       "topic": "US Auto Tariffs on Canada",
       "why_it_matters": "President Donald Trump has hiked US tariffs on Canadian vehicles and auto parts to 35%, escalating trade tensions and threatening supply chain disruptions for…",
       "usefulness": 4,
@@ -107,13 +107,13 @@
       "url": "https://theguardian.com/law/2027/jan/01/pimlico-plumbers-mischief-avoid-classing-engineers-as-workers-supreme-court-rules",
       "original_title": "Pimlico Plumbers used workaround to avoid classing engineers as workers, tribunal finds",
       "published": "2027-01-01T11:00:17+00:00",
-      "headline": "Pimlico Plumbers used workaround to avoid worker rights",
+      "headline": "Tribunal finds Pimlico Plumbers used workaround",
       "summary": [
-        "An employment tribunal found that Pimlico Plumbers used a legal workaround involving limited companies to avoid classifying engineers as workers, depriving staff of holiday and sick pay. The scheme ran until 2025 despite a landmark 2018 supreme court ruling."
+        "An employment tribunal found that Pimlico Plumbers used a contrivance to avoid classifying engineers as workers, depriving staff of holiday and sickness pay following a landmark 2018 Supreme Court ruling."
       ],
-      "how_to_use": "Audit your contractor and worker classification agreements to ensure compliance with current employment law precedents.",
+      "how_to_use": "Audit your contractor and worker classification agreements to ensure your business complies fully with current employment law definitions.",
       "card_headline": "Pimlico Plumbers used workaround to avoid worker rights, tribunal finds",
-      "card_highlight": "avoid worker rights",
+      "card_highlight": "workaround to avoid worker rights",
       "topic": "Pimlico Plumbers Worker Status Workaround",
       "why_it_matters": "An employment tribunal found that Pimlico Plumbers used a contrivance to avoid classifying engineers as workers, depriving hundreds of staff of holiday and…",
       "usefulness": 4,
@@ -137,13 +137,13 @@
       "url": "https://theguardian.com/technology/2027/jan/01/used-smartphones-secondhand-electronics",
       "original_title": "Secondhand electronics marketplaces boomed in 2026 as device prices soared",
       "published": "2027-01-01T11:00:17+00:00",
-      "headline": "Secondhand electronics sales surge as component prices soar",
+      "headline": "Secondhand electronics sales boom as prices rise",
       "summary": [
-        "Marketplaces for refurbished smartphones and laptops reported rapid double-digit growth in 2026. The surge was driven by soaring electronic component costs caused by AI datacenter demand for chips, general inflation, and import duties on Asian goods."
+        "Secondhand electronics marketplaces experienced double-digit growth in 2026 as soaring component prices driven by AI datacenters pushed consumers toward refurbished smartphones and laptops."
       ],
-      "how_to_use": "Opt for refurbished business hardware and phones to cut overhead costs without sacrificing device performance.",
-      "card_headline": "Secondhand electronics sales surge as component prices soar",
-      "card_highlight": "component prices soar",
+      "how_to_use": "Buy refurbished enterprise laptops or smartphones instead of new models to reduce capital expenditure on your team's hardware.",
+      "card_headline": "Secondhand electronics marketplaces report double-digit growth as prices rise",
+      "card_highlight": "double-digit growth",
       "topic": "Secondhand Electronics Boom",
       "why_it_matters": "Soaring prices for new electronic components driven by AI datacenters have sparked double-digit growth in secondhand and refurbished smartphone and laptop…",
       "usefulness": 4,
@@ -160,53 +160,53 @@
       "image_height": 630
     },
     {
-      "id": "06a67a88dca9",
+      "id": "8da341c0a081",
       "role": "story",
-      "source": "The Guardian Business",
-      "feed": "The Guardian Business",
-      "url": "https://theguardian.com/business/2026/dec/31/bt-to-scrap-charges-at-all-its-uk-phone-boxes",
-      "original_title": "End of the payphone? BT to scrap charges at all 10,000 UK phone boxes",
-      "published": "2026-12-31T18:09:38+00:00",
-      "headline": "BT to make calls from all 10,000 public phone boxes free",
+      "source": "BBC Business",
+      "feed": "BBC Business",
+      "url": "https://bbc.co.uk/news/articles/cw3dd82971jgo",
+      "original_title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "published": "2026-12-30T10:47:35+00:00",
+      "headline": "Google says cutting-edge AI code stolen in hack",
       "summary": [
-        "Telecoms group BT has announced that calls from all of its 10,000 remaining UK public phone boxes will be completely free of charge in 2027. Calls from 90% of the kiosks require no coins with immediate effect as part of community connectivity investments."
+        "Hackers stole copies of the code behind two cutting-edge artificial intelligence models, Gemini 4 Hydrogen and Gemini 4 Carbon, after breaching a Google testing platform over Christmas."
       ],
-      "how_to_use": "Locate your nearest public phone box and note its availability as an emergency backup communication point.",
-      "card_headline": "BT to make calls from all 10,000 public phone boxes free",
-      "card_highlight": "all 10,000 public phone boxes",
-      "topic": "Free Calls from UK Phone Boxes",
-      "why_it_matters": "BT has announced that calls from all 10,000 of its UK public phone boxes will be completely free of charge starting in 2027, maintaining essential connectivity…",
-      "usefulness": 3,
-      "image_url": "https://i.guim.co.uk/img/media/cdb043105dca7a58d2798dd2d6c24afd49278d39/417_0_4168_3334/master/4168.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=016138df86b6db2fc2cdf9e7c4eca285",
-      "image_alt": "",
+      "how_to_use": "Review your employee credential security, multi-factor authentication controls and backup isolation procedures to protect your proprietary code.",
+      "card_headline": "Google says cutting-edge AI code stolen in Christmas cyber attack",
+      "card_highlight": "code stolen in Christmas cyber attack",
+      "topic": "technology",
+      "why_it_matters": "Google says cutting-edge AI code was stolen in a Christmas hack, adding to a wave of cyber-attacks tied to advanced AI. A practical reminder to review access and backups.",
+      "usefulness": 4,
+      "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/4778/live/9740ef40-03f6-11f2-b436-6f12950215c0.jpg",
+      "image_alt": "A smartphone screen displays the Google app logo, with the Google brand logo in the background",
       "image_credit": {
-        "source": "The Guardian",
+        "source": "BBC News",
         "license": "Publisher image (all rights reserved)",
-        "page_url": "https://theguardian.com/business/2026/dec/31/bt-to-scrap-charges-at-all-its-uk-phone-boxes",
+        "page_url": "https://bbc.co.uk/news/articles/cw3dd82971jgo",
         "note": "Image from the publisher's article preview"
       },
-      "local_image": "data/images/2027-01-03/06a67a88dca9.jpg",
+      "local_image": "data/images/2027-01-03/8da341c0a081.jpg",
       "image_width": 1200,
-      "image_height": 630
+      "image_height": 675
     }
   ],
   "try_this_week": [
-    "Audit your household outgoings to identify and cancel any unwanted monthly subscriptions under the new cancellation rules.",
-    "Review your variable energy tariff and calculate how the 26% price cap increase impacts your monthly budget.",
-    "Check your business equipment needs and compare the cost of refurbished electronics against brand-new hardware."
+    "Audit your active software subscriptions and cancel any unwanted services using the new simpler cancellation rights to save money.",
+    "Investigate refurbished smartphones or laptops for your business hardware needs to bypass soaring new device prices driven by AI datacenter demand.",
+    "Review your internal user credentials, access controls and backup systems following recent high-profile AI code breaches."
   ],
-  "linkedin_post": "Costs are shifting across the board this week, from soaring household energy caps to new trade tariffs and changing workplace rules. Here is what working people and small businesses need to know: \n\n- UK energy bills rise by 26% for millions as Ofgem's new price cap takes effect\n- New cancellation rules make ending unwanted subscriptions simpler\n- US auto tariffs on Canadian vehicles and parts increase to 35%\n- Tribunal finds Pimlico Plumbers used a contrivance to bypass worker rights\n- Secondhand electronics marketplaces grow as component prices surge\n- BT announces calls from all 10,000 public phone boxes will be free\n\nHow are you adjusting your budget for these rising costs this month?\n\n#SmallBusiness #EnergyBills #Economy #EmploymentLaw #ConsumerRights",
+  "linkedin_post": "Stay on top of this week's essential business and technology updates, from energy bills to cybersecurity breaches. Here is what happened this week:\n- Energy price caps rose by 26% for millions of households on variable tariffs\n- New rules make cancelling unwanted subscriptions simpler to save £19 a month\n- US auto tariffs on Canadian vehicles and parts increased to 35%\n- An employment tribunal ruled that Pimlico Plumbers used a workaround to avoid worker rights\n- Secondhand electronics marketplaces saw a boom as new device prices soared\n- Google reported that cutting-edge AI code was stolen in a Christmas cyber attack\n\nHow is your business preparing for rising operating costs this quarter?\n\n#BusinessNews #EnergyBills #CyberSecurity #TechTrends #SmallBusiness",
   "usage": {
-    "promptTokenCount": 4240,
-    "candidatesTokenCount": 1366,
-    "totalTokenCount": 5606,
+    "promptTokenCount": 4204,
+    "candidatesTokenCount": 1310,
+    "totalTokenCount": 5514,
     "promptTokensDetails": [
       {
         "modality": "TEXT",
-        "tokenCount": 4240
+        "tokenCount": 4204
       }
     ],
     "serviceTier": "standard"
   },
-  "images_updated_at": "2027-01-02T00:22:46+00:00"
+  "images_updated_at": "2027-01-02T01:12:20+00:00"
 }

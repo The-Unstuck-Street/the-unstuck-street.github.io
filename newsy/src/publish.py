@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Newsy - publish.py (Milestone 5/6, no model calls).
 
-Publishes an APPROVED issue to the static site:
+Publishes an issue to the static site:
   - /news/index.html                  latest issue (newspaper)
   - /news/archive/<date>.html         previous issues (newspaper, full page)
   - /news/archive/index.html          archive list, newest first
@@ -9,8 +9,6 @@ Publishes an APPROVED issue to the static site:
   - /news/cards/<date>/NN-*.png       LinkedIn cards for easy download
   - newsy/data/published.json         manifest of published issue dates
   - newsy/data/seen.json              story URLs appended so collect.py skips them
-
-Run ONLY after the draft email has been approved.
 
 Usage:
     python3 newsy/src/publish.py --date 2027-01-03
@@ -210,7 +208,7 @@ def publish(date: str, site_dir: Path = SITE_DIR, keep_local_cards: bool = False
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Newsy: publish an approved issue to /news/ and archive older ones.")
+    parser = argparse.ArgumentParser(description="Newsy: publish an issue to /news/ and archive older ones.")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--date", required=True, help="issue date YYYY-MM-DD to publish")
     parser.add_argument("--site-dir", type=Path, default=SITE_DIR, help="public news directory (default: repo/news)")

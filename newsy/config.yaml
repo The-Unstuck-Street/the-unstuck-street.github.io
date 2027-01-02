@@ -31,6 +31,7 @@ enrich:
 triage:
   max_stories: 6             # lead + up to 5 further stories
   min_stories: 3             # warn if fewer strong stories are found
+  min_tech_stories: 2        # tech is a main section: at least 2 tech stories per issue, featured near the top
   prompt_chars: 650          # excerpt sent per candidate (keeps tokens low)
   temperature: 0.2
   max_output_tokens: 4096

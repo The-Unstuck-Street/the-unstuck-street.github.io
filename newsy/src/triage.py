@@ -48,6 +48,7 @@ SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 DEFAULTS = {
     "max_stories": 6,
     "min_stories": 3,
+    "min_tech_stories": 2,   # every issue must feature at least this many tech stories
     "prompt_chars": 650,
     "temperature": 0.2,
     "max_output_tokens": 4096,
@@ -87,6 +88,10 @@ SYSTEM_PROMPT = (
     "minor gadget reviews. Pick one story per underlying event, never two items about the same "
     "announcement. The lead is the story with the widest practical impact this week; include the "
     "lead as the FIRST entry in stories and set lead_id to that same id. "
+    "Technology is a main section: every issue MUST include at least TWO technology stories "
+    "(AI, software, hardware, chips, cybersecurity, internet platforms, startups or consumer "
+    "technology with practical impact), featured right after the lead — and a tech story should "
+    "be the lead when it has the widest practical impact. "
     "Only use candidate IDs from the list. Never invent an ID."
 )
 
@@ -108,15 +113,44 @@ FILLER_WORDS = {
     "arrested": 2, "police": 1, "man": 0, "woman": 0,
 }
 
+# Signals that a candidate is a technology story (also used to enforce the tech minimum).
+TECH_RE = re.compile(
+    r"\b(ai|artificial intelligence|openai|chatgpt|gemini|google|apple|iphone|ipad|mac|microsoft|"
+    r"windows|meta|facebook|instagram|whatsapp|amazon|nvidia|intel|amd|samsung|tesla|tiktok|"
+    r"snapchat|spotify|netflix|techcrunch|tech|technology|software|hardware|chip|chips|"
+    r"semiconductor|app|apps|cyber|cyberattack|cybersecurity|hack|hacked|hacker|breach|cloud|"
+    r"saas|platform|startup|startups|fintech|robot|robots|robotics|smartphone|smartphones|"
+    r"gadget|gadgets|internet|broadband|streaming|social media|crypto|cryptocurrency|quantum|"
+    r"algorithm|algorithms|chatbot|chatbots|ev|evs|electric vehicle|electric vehicles|vr)\b",
+    re.I,
+)
+
+
+def is_tech_story(item: dict) -> bool:
+    source = " ".join(str(item.get(k, "")) for k in ("source", "feed", "site_name")).lower()
+    if "technology" in source or "techcrunch" in source:
+        return True
+    text = " ".join(str(item.get(k, "")) for k in ("title", "summary"))
+    return bool(TECH_RE.search(text))
+
+
+def _is_tech_pick(pick: dict) -> bool:
+    meta = pick.get("triage") or {}
+    return is_tech_story(pick) or "tech" in str(meta.get("topic", "")).lower()
+
 
 def build_prompt(items: list[dict], cfg: dict) -> str:
     limit = int(cfg["prompt_chars"])
     max_stories = int(cfg["max_stories"])
     min_stories = int(cfg["min_stories"])
+    min_tech = int(cfg.get("min_tech_stories", 2))
     lines = [
         f"Choose the lead plus up to {max_stories - 1} further stories "
         f"(total between {min_stories} and {max_stories}; pick fewer only if the pool is weak). "
         "Put the lead first in stories and set lead_id to its id.",
+        f"Mandatory: include at least {min_tech} technology stories (Technology feeds, TechCrunch, "
+        "or clearly about AI, software, hardware, chips, cybersecurity, internet platforms or "
+        "startups). Put the lead first, then the tech picks, then the remaining stories.",
         "Candidates:",
         "",
     ]
@@ -249,6 +283,53 @@ def clip(text: str, limit: int) -> str:
     return text[:limit].rsplit(" ", 1)[0].rstrip(",.;:—-") + "…"
 
 
+def ensure_tech_picks(picks: list[dict], items: list[dict], cfg: dict) -> tuple[list[dict], int]:
+    """Guarantee at least min_tech_stories tech picks, featured right after the lead."""
+    if not picks:
+        return picks, 0
+    want = max(0, int(cfg.get("min_tech_stories", 0)))
+    if want == 0:
+        return picks, 0
+    chosen = {p["id"] for p in picks}
+    tech_count = sum(1 for p in picks if _is_tech_pick(p))
+    added = 0
+
+    def candidate_score(item: dict) -> float:
+        text = f"{item.get('title', '')} {item.get('summary', '')} {str(item.get('body', ''))[:400]}".lower()
+        score = sum(PRACTICAL_WORDS.get(w, 0) for w in re.findall(r"[a-z]+", text)) + 4.0
+        if item.get("text_source") == "article":
+            score += 1.0
+        return score
+
+    tech_pool = [it for it in items if it["id"] not in chosen and is_tech_story(it)]
+    tech_pool.sort(key=candidate_score, reverse=True)
+
+    while tech_count < want and tech_pool:
+        removable = [(i, p) for i, p in enumerate(picks) if i > 0 and not _is_tech_pick(p)]
+        if not removable:
+            break
+        # Swap out the weakest non-lead non-tech pick (lowest usefulness, latest position).
+        idx, _ = min(
+            removable,
+            key=lambda ip: (int((ip[1].get("triage") or {}).get("usefulness", 3) or 3), -ip[0]),
+        )
+        item = tech_pool.pop(0)
+        picks[idx] = {**item, "triage": {
+            "topic": "technology",
+            "why_it_matters": "Tech pick — every Newsy issue features at least two technology stories.",
+            "usefulness": 3,
+        }}
+        chosen.add(item["id"])
+        tech_count += 1
+        added += 1
+
+    # Keep the lead first, then feature tech stories immediately after it.
+    lead = picks[0]
+    rest = picks[1:]
+    rest.sort(key=lambda p: 0 if _is_tech_pick(p) else 1)
+    return [lead] + rest, added
+
+
 def validate_picks(raw: dict, items: list[dict], cfg: dict) -> tuple[list[dict], str | None]:
     """Return ordered picks with triage metadata; drop unknown/duplicate IDs."""
     by_id = {it["id"]: it for it in items}
@@ -282,6 +363,15 @@ def validate_picks(raw: dict, items: list[dict], cfg: dict) -> tuple[list[dict],
         picks = [{**by_id[lead_id], "triage": meta}] + picks[: max_stories - 1]
     elif lead_id in {p["id"] for p in picks}:
         picks.sort(key=lambda p: 0 if p["id"] == lead_id else 1)
+
+    picks, tech_added = ensure_tech_picks(picks, items, cfg)
+    if tech_added:
+        log(f"Triage: added {tech_added} tech pick(s) to reach the minimum of "
+            f"{int(cfg.get('min_tech_stories', 0))} tech stories")
+    tech_total = sum(1 for p in picks if _is_tech_pick(p))
+    if tech_total < int(cfg.get("min_tech_stories", 0)):
+        log(f"warning: only {tech_total} tech story(ies) available; wanted at least "
+            f"{int(cfg.get('min_tech_stories', 0))}")
 
     editor_note = clip(raw.get("editor_note", ""), 400)
     return picks, editor_note or None
@@ -356,6 +446,7 @@ def main(argv: list[str] | None = None) -> int:
         "counts": {
             "candidates": len(items),
             "selected": len(picks),
+            "tech_selected": sum(1 for p in picks if _is_tech_pick(p)),
             "skipped": len(items) - len(picks),
         },
         "usage": usage,
